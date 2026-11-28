@@ -343,87 +343,12 @@ struct Analyze: AsyncParsableCommand {
 
     // @dw:accept unused-function -- ArgumentParser calls it before run()
     func validate() throws {
-        // A baseline records the whole corpus's accepted debt. Writing one from
-        // a scoped run would silently accept only the scoped subset and drop
-        // everything else from the baseline, so refuse rather than surprise.
-        if output.writeBaseline != nil, !input.only.isEmpty || input.onlyFrom != nil {
-            throw ValidationError(
-                "--write-baseline records whole-corpus debt and cannot be combined with "
-                    + "--only/--only-from. Write the baseline unscoped, then scope the runs that use it."
-            )
-        }
-        // Without a scope every finding is already reported, so there is nothing to promote.
-        if output.reportNewSince != nil, input.only.isEmpty, input.onlyFrom == nil {
-            throw ValidationError("--report-new-since requires --only or --only-from")
-        }
-        if input.onlyFrom == "-", input.paths == ["-"] {
-            throw ValidationError("--only-from - reads stdin, so paths cannot also come from stdin.")
-        }
+        try ReportScopeInput.validate(input: input, output: output)
     }
 
-    /// A caller-supplied path list is trust-boundary input, so the read is
-    /// bounded: 2600 absolute paths is ~310 KB, and anything past the cap is a
-    /// mistake or an attack rather than a change set.
-    private static let scopeByteCap = 4 * 1024 * 1024
-
-    /// nil means "report everything". An *empty* scope is meaningful and
-    /// distinct: `--only-from` pointed at a change set with no Swift files, so
-    /// nothing should be reported.
+    /// nil means "report everything"; an empty scope reports nothing (AnalyzerCLI `ReportScopeInput`).
     private func resolveReportScope() throws -> ReportScope? {
-        guard !input.only.isEmpty || input.onlyFrom != nil else { return nil }
-        var entries = input.only
-        if let onlyFrom = input.onlyFrom {
-            entries.append(contentsOf: try readScopeEntries(from: onlyFrom))
-        }
-        return ReportScope(files: entries)
-    }
-
-    private func readScopeEntries(from source: String) throws -> [String] {
-        let text: String
-        if source == "-" {
-            var accumulated = ""
-            while let line = readLine(strippingNewline: true) {
-                accumulated += line + "\n"
-                guard accumulated.utf8.count <= Self.scopeByteCap else {
-                    throw ValidationError("--only-from - exceeds the \(Self.scopeByteCap) byte cap")
-                }
-            }
-            text = accumulated
-        } else {
-            let attributes = try? FileManager.default.attributesOfItem(atPath: source)
-            guard (attributes?[.type] as? FileAttributeType) == .typeRegular else {
-                throw ValidationError("--only-from: not a regular file: \(source)")
-            }
-            if let size = attributes?[.size] as? Int, size > Self.scopeByteCap {
-                throw ValidationError("--only-from: \(source) exceeds the \(Self.scopeByteCap) byte cap")
-            }
-            guard let contents = try? String(contentsOfFile: source, encoding: .utf8) else {
-                throw ValidationError("--only-from: unreadable: \(source)")
-            }
-            text = contents
-        }
-        // Every line end, not "\n" alone: "\r\n" is one Character, so splitting on "\n" kept a CRLF file one line
-        // and scoped every finding out (analyzerkit roadmap 0057). A lone CR ends a line too.
-        return text.split(whereSeparator: \.isNewline)
-            // Standard library rather than trimmingCharacters(in:), which is
-            // corelibs-only: deadwood builds against FoundationEssentials on Linux.
-            // DeadwoodCore's helper is internal, so this target inlines it.
-            .map { line -> String in
-                // Spaces and tabs at either end; a stray \r too, though the split above
-                // already ends lines at CRLF and CR.
-                let trimmable: (Character) -> Bool = { $0 == " " || $0 == "\t" || $0 == "\r" }
-                var entry = String(
-                    line.drop(while: trimmable).reversed().drop(while: trimmable).reversed()
-                )
-                // git C-quotes paths with special bytes unless core.quotepath=false;
-                // strip the quotes so plain quoted paths keep matching.
-                if entry.hasPrefix("\"") && entry.hasSuffix("\"") && entry.count >= 2 {
-                    entry = String(entry.dropFirst().dropLast())
-                        .replacing("\\\"", with: "\"").replacing("\\\\", with: "\\")
-                }
-                return entry
-            }
-            .filter { !$0.isEmpty }
+        try ReportScopeInput.scope(of: input, canonicalize: SourcePath.canonical)
     }
 
     /// Exit codes, so CI can tell "the gate found problems" from "the gate broke".
