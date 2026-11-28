@@ -9,11 +9,15 @@ internal import AemiRegex
 /// This reads text, not a syntax tree, and errs towards finding a binding: a name bound in one place and used as a member in
 /// another of the same declaration is taken as bound. What that costs is a use that is not recovered, never one that is invented.
 ///
-/// The patterns run on AemiRegex, compiled once: linear-time and `Sendable`. Compiling `Regex` literals for every declaration took
-/// most of an index-backed run.
-enum LocalBindings {
+/// The patterns run on AemiRegex (linear-time), compiled once per value: an analysis makes one and asks it for every declaration.
+/// Compiling `Regex` literals for every declaration took most of an index-backed run. They are not `static let`: a pattern lives
+/// in a multi-payload enum, whose tagged pointer LeakSanitizer cannot follow, so a pattern kept until exit reads as a leak.
+struct LocalBindings {
+    /// The bound names in `text`, with patterns compiled for this call alone.
+    static func names(in text: String) -> Set<String> { LocalBindings().names(in: text) }
+
     /// The bound names in `text`.
-    static func names(in text: String) -> Set<String> {
+    func names(in text: String) -> Set<String> {
         var names = Set<String>()
         func add(_ list: Substring) {
             for part in list.split(separator: ",") {
@@ -56,17 +60,17 @@ enum LocalBindings {
     }
 
     // `let x`, `var x`, `if let x`, `guard let x`, `case let x`.
-    private static let singleBinding = compiled(#"\b(?:let|var)\s+([A-Za-z_][A-Za-z0-9_]*)"#)
+    private let singleBinding = compiled(#"\b(?:let|var)\s+([A-Za-z_][A-Za-z0-9_]*)"#)
     // `let (a, b)`.
-    private static let tupleBinding = compiled(#"\b(?:let|var)\s*\(([^()]*)\)"#)
+    private let tupleBinding = compiled(#"\b(?:let|var)\s*\(([^()]*)\)"#)
     // `case let .found(a, b)`: the bindings follow the pattern.
-    private static let casePattern = compiled(#"\b(?:let|var)\s+\.?[A-Za-z_][A-Za-z0-9_.]*\(([^()]*)\)"#)
+    private let casePattern = compiled(#"\b(?:let|var)\s+\.?[A-Za-z_][A-Za-z0-9_.]*\(([^()]*)\)"#)
     // `{ a, b in`, `{ [weak self] (a, b) in`.
-    private static let closureParameters = compiled(
+    private let closureParameters = compiled(
         #"\{\s*(?:\[[^\]]*\]\s*)?(?:\(([^()]*)\)|([A-Za-z_][A-Za-z0-9_]*(?:\s*,\s*[A-Za-z_][A-Za-z0-9_]*)*))\s*(?:->\s*[^{}]*?)?\s+in\b"#
     )
     // `for x in`, `for (a, b) in`, `for case let x in`.
-    private static let loopVariable = compiled(
+    private let loopVariable = compiled(
         #"\bfor\s+(?:case\s+)?(?:let\s+|var\s+)?(?:\(([^()]*)\)|([A-Za-z_][A-Za-z0-9_]*))\s+in\b"#
     )
 
@@ -75,17 +79,17 @@ enum LocalBindings {
         do { return try Pattern(pattern) } catch { preconditionFailure("LocalBindings pattern \(pattern): \(error)") }
     }
 
-    private static func trimmed(_ text: Substring) -> Substring {
+    private func trimmed(_ text: Substring) -> Substring {
         var result = text.drop(while: \.isWhitespace)
         while let last = result.last, last.isWhitespace { result = result.dropLast() }
         return result
     }
 
-    private static func isIdentifierCharacter(_ character: Character) -> Bool {
+    private func isIdentifierCharacter(_ character: Character) -> Bool {
         character.isLetter || character.isNumber || character == "_"
     }
 
-    private static func isIdentifier(_ text: some StringProtocol) -> Bool {
+    private func isIdentifier(_ text: some StringProtocol) -> Bool {
         guard let first = text.first, first.isLetter || first == "_" else { return false }
         return text.allSatisfy(isIdentifierCharacter)
     }

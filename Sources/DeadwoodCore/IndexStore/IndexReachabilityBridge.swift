@@ -316,6 +316,7 @@ import SymbolFacts
                 .function, .method, .initializer, .deinitializer, .subscript, .variable, .constant,
             ]
             var missing: [Int: [MissingUse]] = [:]
+            let localBindings = LocalBindings()
             for (file, candidates) in candidatesByFile {
                 // The source of the file, read once, to see which names a declaration binds itself.
                 let lines =
@@ -388,7 +389,7 @@ import SymbolFacts
                         ? ""
                         : lines[max(0, declaration.location.line - 1)..<min(lines.count, declaration.range.end.line)]
                             .joined(separator: "\n")
-                    let boundInText = LocalBindings.names(in: bodyText)
+                    let boundInText = localBindings.names(in: bodyText)
                     let members = named.filter {
                         !isConstruction($0)
                             && ($0.context == .memberAccessMember || $0.isQualified
