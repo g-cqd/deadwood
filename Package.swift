@@ -35,6 +35,10 @@ let package = Package(
             revision: "efc7459260bc2d201b4a51bcfc6fdb651ae2e698"
         ),
         .package(
+            url: "https://github.com/g-cqd/AemiRegex.git",
+            revision: "8ab37203ae3d2155c0a5543508365042dfe20d4b"
+        ),
+        .package(
             url: "https://github.com/g-cqd/analyzerkit.git",
             revision: "b570f6a9dc8f1ebb15dee561ffa6b1bcd0f67d08"
         ),
@@ -44,6 +48,7 @@ let package = Package(
             name: "DeadwoodCore",
             dependencies: [
                 .product(name: "ProjectModel", package: "analyzerkit"),
+                .product(name: "AemiRegex", package: "AemiRegex"),
                 .product(name: "CorpusScan", package: "analyzerkit"),
                 .product(name: "SymbolFacts", package: "analyzerkit"),
                 .product(name: "IndexStoreSupport", package: "analyzerkit", condition: .when(platforms: [.macOS])),

@@ -129,6 +129,17 @@
         /// Adjacency list (outgoing edges from each node), keyed by USR.
         private var edges: [String: Set<IndexDependencyEdge>] = [:]
 
+        /// The graph in integer form for walks, made by the first walk after a build and reused by the others: the
+        /// reachability of an index with partial bodies walks again for each round of uses it recovers.
+        private var walkable: Walkable?
+
+        struct Walkable {
+            let usrList: [String]
+            let indexByUSR: [String: Int]
+            let outgoing: [[Int]]
+            let enclosing: [Int]
+        }
+
         /// Files included in the analysis scope (standardized).
         private let analysisFiles: Set<String>
 
@@ -181,6 +192,7 @@
         func build(from reader: IndexStoreReader) async {
             nodes.removeAll()
             edges.removeAll()
+            walkable = nil
             accessorAliases.removeAll()
             overridesOfExternalSymbols.removeAll()
             containedDefinitions = nil
@@ -336,28 +348,11 @@
             fromRootUSRs roots: Set<String>,
             rootsInsideTheirType: Set<String> = []
         ) -> Set<String> {
-            let usrList = Array(nodes.keys)
+            let graph = walkableGraph()
+            let (usrList, indexByUSR, outgoing, enclosing) = (
+                graph.usrList, graph.indexByUSR, graph.outgoing, graph.enclosing
+            )
             guard !usrList.isEmpty else { return [] }
-
-            var indexByUSR: [String: Int] = [:]
-            indexByUSR.reserveCapacity(usrList.count)
-            for (index, usr) in usrList.enumerated() {
-                indexByUSR[usr] = index
-            }
-
-            var outgoing = [[Int]](repeating: [], count: usrList.count)
-            var enclosing = [Int](repeating: -1, count: usrList.count)
-            for (from, edgesFrom) in edges {
-                guard let fromIndex = indexByUSR[from] else { continue }
-                for edge in edgesFrom {
-                    guard let toIndex = indexByUSR[edge.toUSR] else { continue }
-                    if edge.kind == .containedBy {
-                        enclosing[fromIndex] = toIndex
-                    } else {
-                        outgoing[fromIndex].append(toIndex)
-                    }
-                }
-            }
 
             var visited = [Bool](repeating: false, count: usrList.count)
             var queue: [Int] = []
@@ -408,6 +403,33 @@
                 reachable.insert(usrList[node])
             }
             return reachable
+        }
+
+        /// The integer form of the graph, made once per build.
+        private func walkableGraph() -> Walkable {
+            if let walkable { return walkable }
+            let usrList = Array(nodes.keys)
+            var indexByUSR: [String: Int] = [:]
+            indexByUSR.reserveCapacity(usrList.count)
+            for (index, usr) in usrList.enumerated() {
+                indexByUSR[usr] = index
+            }
+            var outgoing = [[Int]](repeating: [], count: usrList.count)
+            var enclosing = [Int](repeating: -1, count: usrList.count)
+            for (from, edgesFrom) in edges {
+                guard let fromIndex = indexByUSR[from] else { continue }
+                for edge in edgesFrom {
+                    guard let toIndex = indexByUSR[edge.toUSR] else { continue }
+                    if edge.kind == .containedBy {
+                        enclosing[fromIndex] = toIndex
+                    } else {
+                        outgoing[fromIndex].append(toIndex)
+                    }
+                }
+            }
+            let made = Walkable(usrList: usrList, indexByUSR: indexByUSR, outgoing: outgoing, enclosing: enclosing)
+            walkable = made
+            return made
         }
 
         // MARK: - Definition + edge collection

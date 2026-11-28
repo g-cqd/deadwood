@@ -1,3 +1,5 @@
+internal import AemiRegex
+
 /// The names that a stretch of Swift source binds itself: locals, pattern variables, closure parameters, loop variables and the
 /// names the language supplies. The syntax facts declare parameters and some locals but not an optional binding
 /// (`guard let device = …`), a `case let` pattern or a closure's parameters, and the index records no use of any local. A name
@@ -6,6 +8,9 @@
 ///
 /// This reads text, not a syntax tree, and errs towards finding a binding: a name bound in one place and used as a member in
 /// another of the same declaration is taken as bound. What that costs is a use that is not recovered, never one that is invented.
+///
+/// The patterns run on AemiRegex, compiled once: linear-time and `Sendable`. Compiling `Regex` literals for every declaration took
+/// most of an index-backed run.
 enum LocalBindings {
     /// The bound names in `text`.
     static func names(in text: String) -> Set<String> {
@@ -27,17 +32,23 @@ enum LocalBindings {
                 }
             }
         }
-        for match in text.matches(of: singleBinding) { names.insert(String(match.output.1)) }
-        for match in text.matches(of: tupleBinding) { add(match.output.1) }
-        for match in text.matches(of: casePattern) { add(match.output.1) }
-        for match in text.matches(of: closureParameters) {
-            if let list = match.output.1 { add(list) }
-            if let list = match.output.2 { add(list) }
+        /// Group `group` of each match of `pattern`.
+        func each(_ pattern: Pattern, _ groups: [Int], _ body: (Substring) -> Void) {
+            pattern.forEachMatch(in: text) { match in
+                for group in groups {
+                    if let range = match.range(ofGroup: group, in: text) { body(text[range]) }
+                }
+                return true
+            }
         }
-        for match in text.matches(of: loopVariable) {
-            if let list = match.output.1 { add(list) }
-            if let list = match.output.2 { add(list) }
+        // Each pattern needs a word the text may not have at all: a search for it is far cheaper than a match.
+        if text.contains("let") || text.contains("var") {
+            each(singleBinding, [1]) { names.insert(String($0)) }
+            each(tupleBinding, [1], add)
+            each(casePattern, [1], add)
         }
+        if text.contains("{"), text.contains("in") { each(closureParameters, [1, 2], add) }
+        if text.contains("for") { each(loopVariable, [1, 2], add) }
         if text.contains("catch") { names.insert("error") }
         if text.contains("didSet") { names.insert("oldValue") }
         if text.contains("willSet") || text.contains("set {") || text.contains("set(") { names.insert("newValue") }
@@ -45,20 +56,23 @@ enum LocalBindings {
     }
 
     // `let x`, `var x`, `if let x`, `guard let x`, `case let x`.
-    private static var singleBinding: Regex<(Substring, Substring)> { #/\b(?:let|var)\s+([A-Za-z_][A-Za-z0-9_]*)/# }
+    private static let singleBinding = compiled(#"\b(?:let|var)\s+([A-Za-z_][A-Za-z0-9_]*)"#)
     // `let (a, b)`.
-    private static var tupleBinding: Regex<(Substring, Substring)> { #/\b(?:let|var)\s*\(([^()]*)\)/# }
+    private static let tupleBinding = compiled(#"\b(?:let|var)\s*\(([^()]*)\)"#)
     // `case let .found(a, b)`: the bindings follow the pattern.
-    private static var casePattern: Regex<(Substring, Substring)> {
-        #/\b(?:let|var)\s+\.?[A-Za-z_][A-Za-z0-9_.]*\(([^()]*)\)/#
-    }
+    private static let casePattern = compiled(#"\b(?:let|var)\s+\.?[A-Za-z_][A-Za-z0-9_.]*\(([^()]*)\)"#)
     // `{ a, b in`, `{ [weak self] (a, b) in`.
-    private static var closureParameters: Regex<(Substring, Substring?, Substring?)> {
-        #/\{\s*(?:\[[^\]]*\]\s*)?(?:\(([^()]*)\)|([A-Za-z_][A-Za-z0-9_]*(?:\s*,\s*[A-Za-z_][A-Za-z0-9_]*)*))\s*(?:->\s*[^{}]*?)?\s+in\b/#
-    }
+    private static let closureParameters = compiled(
+        #"\{\s*(?:\[[^\]]*\]\s*)?(?:\(([^()]*)\)|([A-Za-z_][A-Za-z0-9_]*(?:\s*,\s*[A-Za-z_][A-Za-z0-9_]*)*))\s*(?:->\s*[^{}]*?)?\s+in\b"#
+    )
     // `for x in`, `for (a, b) in`, `for case let x in`.
-    private static var loopVariable: Regex<(Substring, Substring?, Substring?)> {
-        #/\bfor\s+(?:case\s+)?(?:let\s+|var\s+)?(?:\(([^()]*)\)|([A-Za-z_][A-Za-z0-9_]*))\s+in\b/#
+    private static let loopVariable = compiled(
+        #"\bfor\s+(?:case\s+)?(?:let\s+|var\s+)?(?:\(([^()]*)\)|([A-Za-z_][A-Za-z0-9_]*))\s+in\b"#
+    )
+
+    /// `pattern`, which is a constant of this file: one that does not compile is a bug the tests catch.
+    private static func compiled(_ pattern: String) -> Pattern {
+        do { return try Pattern(pattern) } catch { preconditionFailure("LocalBindings pattern \(pattern): \(error)") }
     }
 
     private static func trimmed(_ text: Substring) -> Substring {
