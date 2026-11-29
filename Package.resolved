@@ -1,5 +1,5 @@
 {
-  "originHash" : "0cc955b188b24680b7debc72f66aa37ede25bf7f0b218c413eb607249e8fa078",
+  "originHash" : "b720e61502a41bf14798c6079d15e7d8cefb3d729d1bdcf42d4ef375a14d6567",
   "pins" : [
     {
       "identity" : "aemi",
@@ -38,7 +38,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/analyzerkit.git",
       "state" : {
-        "revision" : "42d348d3bed0b4c5e67680697a896d1b07c6c9fb"
+        "revision" : "d59eed1cd23516b057f7e88fb1966befd26df7be"
       }
     },
     {
