@@ -636,6 +636,8 @@
         ) -> [String] {
             var found: [String] = []
             for length in lengths where target.utf8.count > length {
+                // USRs are ASCII (Swift's mangling punycodes a non-ASCII identifier), so no character straddles the cut.
+                // @al:accept cut-then-decode -- an ASCII USR
                 let key = String(decoding: target.utf8.prefix(length), as: UTF8.self)
                 if let definitions = table[key] { found.append(contentsOf: definitions) }
             }

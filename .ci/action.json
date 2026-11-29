@@ -3,6 +3,13 @@
     "parallel": false
   },
   "quality": {
+    "analyzers": [
+      "deadwood",
+      "dolly",
+      "arcleak",
+      "arcleak-obligations",
+      "fcheck"
+    ],
     "paths": [
       "Sources"
     ],
@@ -35,11 +42,23 @@
       "run": "Scripts/run-removal-oracle.sh",
       "after": "linux-debug",
       "title": "Integration · Removal Oracle"
+    },
+    {
+      "id": "doc-options",
+      "run": "swift build --product deadwood && .ci/swift-ci options \"$(swift build --show-bin-path)/deadwood\" README.md docs",
+      "after": "linux-debug",
+      "title": "Documentation · Options"
     }
   ],
   "localChecks": [
     "quality",
     "debug",
     "self-analysis"
-  ]
+  ],
+  "licenses": {
+    "enabled": true,
+    "overrides": {
+      "swift-lmdb": "OLDAP-2.8"
+    }
+  }
 }

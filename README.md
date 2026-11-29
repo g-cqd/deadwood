@@ -60,7 +60,8 @@ Without an index, findings come from names, so review them rather than deleting 
 
 ## Learn more
 
-[User guide](docs/README.md): getting started, rules, configuration, CI, reports, the index store.
+[User guide](docs/README.md): getting started, [recipes](docs/recipes.md), [options](docs/options.md), rules,
+configuration, CI, reports, the index store.
 
 deadwood is one of a family of analyzers with the same options and reports:
 [arcleak](https://github.com/g-cqd/arcleak) (leaks), [dolly](https://github.com/g-cqd/dolly) (duplicated code),
