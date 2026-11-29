@@ -10,7 +10,7 @@ on:
   pull_request:
   merge_group:
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "16 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,9 +19,10 @@ permissions:
 jobs:
   ci:
     name: Checks
-    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@b9742f09cc691808ecbf91afa7adefc20e3675f3 # swift-ci b9742f0
+    uses: g-cqd/swift-ci/.github/workflows/swift-ci.yml@dd7a22d4eb7dd8037e6737b7ca2d7c9fc5f1d3a4 # swift-ci dd7a22d
     permissions:
-      contents: write # only used to publish a tag
+      contents: read
+      actions: write # a save prunes the caches it replaces
     secrets:
       DEVELOPER_ID_P12: ${{ secrets.DEVELOPER_ID_P12 }}
       DEVELOPER_ID_P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
@@ -29,11 +30,20 @@ jobs:
       NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
       NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
 
+  publish:
+    name: Release
+    needs: ci
+    if: ${{ needs.ci.outputs.publish == 'true' && needs.ci.result == 'success' }}
+    uses: g-cqd/swift-ci/.github/workflows/publish.yml@dd7a22d4eb7dd8037e6737b7ca2d7c9fc5f1d3a4 # swift-ci dd7a22d
+    permissions:
+      contents: write
+    secrets: inherit
+
   attest:
     name: Attest · Build Provenance
-    needs: ci
-    if: startsWith(github.ref, 'refs/tags/v')
-    uses: g-cqd/swift-ci/.github/workflows/attest-release.yml@b9742f09cc691808ecbf91afa7adefc20e3675f3 # swift-ci b9742f0
+    needs: [ci, publish]
+    if: ${{ startsWith(github.ref, 'refs/tags/v') && needs.publish.result == 'success' }}
+    uses: g-cqd/swift-ci/.github/workflows/attest-release.yml@dd7a22d4eb7dd8037e6737b7ca2d7c9fc5f1d3a4 # swift-ci dd7a22d
     permissions:
       contents: read
       id-token: write
@@ -41,7 +51,7 @@ jobs:
 
   scan:
     name: Code Scanning
-    uses: g-cqd/swift-ci/.github/workflows/code-scanning.yml@b9742f09cc691808ecbf91afa7adefc20e3675f3 # swift-ci b9742f0
+    uses: g-cqd/swift-ci/.github/workflows/code-scanning.yml@dd7a22d4eb7dd8037e6737b7ca2d7c9fc5f1d3a4 # swift-ci dd7a22d
     permissions:
       contents: read
       security-events: write
