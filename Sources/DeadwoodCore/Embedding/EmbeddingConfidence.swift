@@ -7,6 +7,7 @@
 //  finding note; it never changes which findings fire.
 
 #if canImport(NaturalLanguage)
+    import AemiKernel
     import Foundation
     import SemanticEmbedding
 
@@ -35,15 +36,28 @@
             } catch {
                 return [:]
             }
-            let normalized = vectors.map(SearchMath.l2Normalized)
-            let k = min(neighbors, snippets.count - 1)
+            guard let dims = vectors.first?.count, dims > 0,
+                vectors.allSatisfy({ $0.count == dims })
+            else { return [:] }
+
+            let count = vectors.count
+            var flat = [Float]()
+            flat.reserveCapacity(count * dims)
+            for vec in vectors {
+                flat.append(contentsOf: VectorMath.normalized(vec))
+            }
+            // One SIMD Gram matrix (4x4 NEON / AVX2+FMA / Apple AMX) replaces O(N^2) scalar dot products.
+            let gram = VectorMath.gramMatrix(matrix: flat, rowCount: count, dimensions: dims)
+            let k = min(neighbors, count - 1)
 
             var scores: [Int: Double] = [:]
-            for i in snippets.indices {
-                var sims: [Float] = []
-                sims.reserveCapacity(snippets.count - 1)
-                for j in snippets.indices where i != j {
-                    sims.append(SearchMath.cosine(normalized[i], normalized[j]))
+            var sims = [Float]()
+            sims.reserveCapacity(count - 1)
+            for i in 0..<count {
+                sims.removeAll(keepingCapacity: true)
+                let row = i * count
+                for j in 0..<count where i != j {
+                    sims.append(gram[row + j])
                 }
                 sims.sort(by: >)
                 let top = sims.prefix(k)
@@ -57,21 +71,18 @@
 
     // MARK: - SearchMath
 
-    /// L2-normalization + cosine helpers (lifted from `swa`'s embedding math).
+    /// Compatibility shim forwarding directly to `AemiKernel.VectorMath` (SIMD NEON / AVX2+FMA).
     enum SearchMath {
         static func l2Normalized(_ vector: [Float]) -> [Float] {
-            var sumSq: Float = 0
-            for value in vector { sumSq += value * value }
-            guard sumSq > 0 else { return vector }
-            let inverse = 1.0 / sumSq.squareRoot()
-            return vector.map { $0 * inverse }
+            VectorMath.normalized(vector)
         }
 
         static func cosine(_ lhs: [Float], _ rhs: [Float]) -> Float {
-            var accumulator: Float = 0
-            let count = min(lhs.count, rhs.count)
-            for i in 0..<count { accumulator += lhs[i] * rhs[i] }
-            return accumulator
+            guard !lhs.isEmpty, lhs.count == rhs.count else {
+                let count = min(lhs.count, rhs.count)
+                return count > 0 ? VectorMath.dot(Array(lhs.prefix(count)), Array(rhs.prefix(count))) : 0
+            }
+            return VectorMath.dot(lhs, rhs)
         }
     }
 #endif

@@ -28,7 +28,7 @@ import Testing
         #expect(!report.findings.contains { $0.rule == .unusedImport })
     }
 
-    @Test func unusedImportFiresWhenEnabled() async {
+    @Test func unusedImportWithheldWithoutIndexStore() async {
         let source = """
             import Foundation
             @main struct M { static func main() {} }
@@ -37,7 +37,8 @@ import Testing
             source,
             rules: ["unused-import": .init(enabled: true)]
         )
-        #expect(report.findings.contains { $0.rule == .unusedImport })
+        #expect(!report.findings.contains { $0.rule == .unusedImport })
+        #expect(report.notes.contains { $0.contains("unused-import requires --index-store") })
     }
 
     @Test func unusedPublicApiSilentByDefault() async {

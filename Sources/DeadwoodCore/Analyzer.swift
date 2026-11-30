@@ -108,6 +108,7 @@ public struct Analyzer: Sendable {
         let scanned = ContinuousClock.now
 
         var perFile: [FileArtifacts] = []
+        var fileRegions: [String: CodeRegion] = [:]
         var cacheHits = 0
         for file in scan.files {
             if let failure = file.failure {
@@ -127,6 +128,7 @@ public struct Analyzer: Sendable {
                 content: CodeRegion(rawValue: artifacts.facts.contentRegion)
             )
             .region
+            fileRegions[file.path] = region
             artifacts.facts.isGenerated = region.contains(.generated)
             artifacts.facts.isTestCode = region.contains(.test)
             perFile.append(artifacts)
@@ -178,7 +180,16 @@ public struct Analyzer: Sendable {
         var unused = reachability.unused
         unused = UnusedCodeFilter(configuration: .sensibleDefaults).filter(unused)
         if engineConfig.detectImports {
-            unused.append(contentsOf: detector.detectUnusedImports(result: result))
+            // Syntactic mode cannot map unqualified symbols (`URLSession`, `Logger`, `View`) back to external/SDK
+            // modules, which produced near-100% false positives. Report unused-import only when an index store is
+            // present; in syntactic mode emit a single note explaining how to run it.
+            if indexStore.enabled {
+                unused.append(contentsOf: detector.detectUnusedImports(result: result))
+            } else if !result.declarations.find(kind: .import).isEmpty {
+                report.notes.append(
+                    "\(ToolInfo.name): unused-import requires --index-store (syntactic mode cannot resolve which module defines unqualified symbols)"
+                )
+            }
         }
         unused.append(contentsOf: detector.detectAssignOnly(result: result, context: context))
         unused.append(contentsOf: perFile.flatMap(\.deadBranches))
@@ -206,7 +217,13 @@ public struct Analyzer: Sendable {
             perFile.map { ($0.path, SuppressionTable(directives: $0.directives)) },
             uniquingKeysWith: { first, _ in first }
         )
+        let regions = engineConfig.regionSelection
         for finding in findings {
+            let lineRegion = context.region(ofLine: finding.line, inFile: finding.path)
+            let combinedRegion = (fileRegions[finding.path] ?? .production).union(lineRegion)
+            if regions.isExcluded(combinedRegion) {
+                continue
+            }
             if let reason = tables[finding.path]?.suppression(for: finding.rule, line: finding.line) {
                 report.suppressed.append(.init(finding: finding, reason: reason))
             } else if let reportScope, !reportScope.contains(finding) {
@@ -687,9 +704,6 @@ public struct Analyzer: Sendable {
 
         var unused = detector.detectFromResult(result, context: context)
         unused = UnusedCodeFilter(configuration: .sensibleDefaults).filter(unused)
-        if engineConfig.detectImports {
-            unused.append(contentsOf: detector.detectUnusedImports(result: result))
-        }
         unused.append(contentsOf: detector.detectAssignOnly(result: result, context: context))
         unused.append(contentsOf: artifacts.deadBranches)
 
@@ -698,11 +712,23 @@ public struct Analyzer: Sendable {
 
         var report = AnalysisReport()
         report.analyzedFileCount = 1
+        if engineConfig.detectImports, !result.declarations.find(kind: .import).isEmpty {
+            report.notes.append(
+                "\(ToolInfo.name): unused-import requires --index-store (syntactic mode cannot resolve which module defines unqualified symbols)"
+            )
+        }
         for note in artifacts.degraded {
             report.degradedFiles.append(.init(path: path, detail: note, skipped: false))
         }
         let table = SuppressionTable(directives: artifacts.directives)
+        let sfRegions = engineConfig.regionSelection
+        let fileRegion = ProjectClassification.conventionsOnly.classify(
+            path,
+            content: CodeRegion(rawValue: artifacts.facts.contentRegion)
+        ).region
         for finding in findings {
+            let lineRegion = context.region(ofLine: finding.line, inFile: path)
+            if sfRegions.isExcluded(fileRegion.union(lineRegion)) { continue }
             if let reason = table.suppression(for: finding.rule, line: finding.line) {
                 report.suppressed.append(.init(finding: finding, reason: reason))
             } else {

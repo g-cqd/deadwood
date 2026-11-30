@@ -707,6 +707,7 @@ struct ReachabilityBasedDetector: Sendable {
                 let confidence = reportableConfidence(of: declaration, context: context)
             else { continue }
             let region: CodeRegion = onlyDebug ? .debugOnly : .preview
+            if configuration.regionSelection.isExcluded(region) { continue }
             // --include promotes this from a note about code only debug/
             // preview code reaches to an ordinary finding, under the same
             // rule an unreferenced declaration of this kind gets, tagged

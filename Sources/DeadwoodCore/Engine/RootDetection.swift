@@ -303,6 +303,13 @@ struct RootDetector: Sendable {
             }
             return .topLevelCode
         }
+        // SwiftPM manifests (`Package.swift`, `Package@swift-*.swift`): `let package = Package(...)` is the
+        // manifest's contract entry point read by SwiftPM, never referenced by another Swift file.
+        if Self.isPackageManifest(declaration.location.file), declaration.scope == .global,
+            (declaration.kind == .constant || declaration.kind == .variable), declaration.name == "package"
+        {
+            return .topLevelCode
+        }
         if configuration.treatGeneratedCodeAsRoot && context.isGeneratedFile(declaration.location.file) {
             return .generatedCode
         }
@@ -562,6 +569,12 @@ struct RootDetector: Sendable {
         let base = TestConventions.xcTestCaseClass
         return declaration.conformances.contains { CorpusContext.baseName(ofConformance: $0) == base }
             || context.typeTransitivelyConforms(declaration.name, to: base)
+    }
+
+    /// Whether `path` is a SwiftPM manifest (`Package.swift` or `Package@swift-*.swift`).
+    static func isPackageManifest(_ path: String) -> Bool {
+        let base = path.split(separator: "/").last.map(String.init) ?? path
+        return base == "Package.swift" || (base.hasPrefix("Package@swift-") && base.hasSuffix(".swift"))
     }
 
     private func hasAttribute(_ declaration: Declaration, named name: String) -> Bool {

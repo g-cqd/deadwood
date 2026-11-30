@@ -113,33 +113,29 @@ struct EngineWiringTests {
 
         let config = Configuration(rules: ["unused-import": .init(enabled: true)])
         let enabledReport = Analyzer(configuration: config).analyze(source: source, path: "test.swift")
-        #expect(enabledReport.findings.map(\.rule) == [.unusedImport])
-        #expect(enabledReport.findings.first?.message.contains("CoreGraphics") == true)
+        // Syntactic mode cannot resolve which module defines unqualified symbols, so unused-import is withheld
+        // with an explanatory note instead of producing false positives for Foundation/CoreGraphics/SwiftUI.
+        #expect(enabledReport.findings.isEmpty)
+        #expect(enabledReport.notes.contains { $0.contains("unused-import requires --index-store") })
     }
 
-    @Test("unused-import respects qualified references")
-    func unusedImportQualifiedReference() {
-        let source = """
-            import CoreGraphics
-
-            func zero() -> CGFloat { CGFloat.zero }
+    @Test("Package.swift manifest top-level package is rooted and --exclude-regions drops excluded findings")
+    func packageManifestAndExcludeRegions() {
+        let manifest = """
+            import PackageDescription
+            let package = Package(name: "Demo")
             """
-        let config = Configuration(rules: ["unused-import": .init(enabled: true)])
-        let report = Analyzer(configuration: config).analyze(source: source, path: "test.swift")
-        // CGFloat is referenced but not module-qualified; the heuristic
-        // still flags the import — that is why the rule is opt-in. A
-        // module-qualified use silences it:
-        let qualified = """
-            import CoreGraphics
+        let manifestReport = Analyzer().analyze(source: manifest, path: "/repo/Package.swift")
+        #expect(manifestReport.findings.isEmpty)
 
-            func zero() -> Double { CoreGraphics.CGFloat.zero }
+        let previewSource = """
+            #if DEBUG
+            private func debugHelper() -> Int { 1 }
+            #endif
             """
-        let qualifiedReport = Analyzer(configuration: config).analyze(
-            source: qualified,
-            path: "test.swift"
-        )
-        #expect(report.findings.count == 1)
-        #expect(qualifiedReport.findings.isEmpty)
+        let excludedConfig = Configuration(excludeRegions: "debug")
+        let excludedReport = Analyzer(configuration: excludedConfig).analyze(source: previewSource, path: "Demo.swift")
+        #expect(excludedReport.findings.isEmpty)
     }
 
     @Test("Corpus analysis finds cross-file dead code and keeps cross-file uses")
