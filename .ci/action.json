@@ -56,6 +56,12 @@
         ".ci/action.json"
       ],
       "os": "linux"
+    },
+    {
+      "id": "determinism",
+      "run": "swift build --product deadwood && Scripts/determinism.sh \"$(swift build --show-bin-path)/deadwood\" Sources",
+      "after": "linux-debug",
+      "title": "Quality · Determinism"
     }
   ],
   "localChecks": [
