@@ -1,3 +1,4 @@
+internal import ControlFlow
 public import CorpusScan
 public import ProjectModel
 import ReportSupport

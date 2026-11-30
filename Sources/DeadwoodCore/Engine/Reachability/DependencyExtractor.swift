@@ -1,3 +1,7 @@
+internal import ControlFlow
+import ProjectModel
+import SymbolFacts
+
 //  Lifted from SwiftStaticAnalysis (MIT) — UnusedCodeDetector/Reachability/DependencyExtractor.swift.
 //  Changes during the lift:
 //  - protocol requirement/witness association rewritten on `CorpusContext`.
@@ -12,9 +16,6 @@
 //    `ParallelMode.maximum`'s duplication pipeline.
 //  - the dead-branch pass moved to `DeadBranchPass` (it consumes parsed
 //    trees instead of re-reading files).
-
-import ProjectModel
-import SymbolFacts
 
 #if canImport(FoundationEssentials)
     import FoundationEssentials
@@ -350,10 +351,10 @@ struct DependencyExtractor: Sendable {
         let separators: [String] = ["[", "]", "<", ">", ",", ":", "(", ")", "->"]
         var cleaned =
             typeAnnotation
-            .replacingAll("?", with: "")
-            .replacingAll("!", with: "")
+            .replacing("?", with: "")
+            .replacing("!", with: "")
         for separator in separators {
-            cleaned = cleaned.replacingAll(separator, with: " ")
+            cleaned = cleaned.replacing(separator, with: " ")
         }
 
         for part in cleaned.split(separator: " ") {

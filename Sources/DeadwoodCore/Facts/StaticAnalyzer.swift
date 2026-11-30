@@ -1,3 +1,9 @@
+internal import ControlFlow
+import ProjectModel
+import SwiftParser
+import SwiftSyntax
+import SymbolFacts
+
 //  Lifted from SwiftStaticAnalysis (MIT) — SwiftStaticAnalysisCore.swift.
 //  Changes during the lift:
 //  - The `@_exported import SwiftSyntax` re-export is gone; SwiftSyntax is
@@ -6,11 +12,6 @@
 //    `Parser.parse(source:)`; file reading happens in the Analyzer through
 //    `BoundedFileReader`, so parsing here is pure and synchronous.
 //  - `AnalysisStatistics` bookkeeping dropped.
-
-import ProjectModel
-import SwiftParser
-import SwiftSyntax
-import SymbolFacts
 
 // MARK: - StaticAnalyzer
 

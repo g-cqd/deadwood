@@ -1,3 +1,5 @@
+internal import ControlFlow
+
 //  Lifted from SwiftStaticAnalysis (MIT) — Configuration/ParallelMode.swift.
 //  Trimmed: the streaming-verifier plumbing (`usesStreamingVerifier`) and
 //  legacy-boolean bridging, which belonged to the deleted duplication
