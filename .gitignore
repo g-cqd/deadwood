@@ -6,3 +6,5 @@ DESIGN.md
 .claude/
 Benchmarks/.build/
 Benchmarks/.swiftpm/
+
+.build
