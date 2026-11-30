@@ -87,12 +87,15 @@ enum ParallelBFS {
         }
 
         var useBottomUp = false
+        // Incremental Beamer counters (O(|F|) per level instead of O(V) bitmap scans):
+        // each reachable node enters `frontier` exactly once, so subtracting `frontierEdges`
+        // tracks the exact remaining edges out of unvisited vertices.
+        var remainingEdges = graph.edgeCount
+        var visitedCount = frontier.count
 
         while !frontier.isEmpty {
             let frontierEdges = graph.totalOutEdges(from: frontier)
-            // Key heuristic per Beamer et al.: compare against REMAINING
-            // (unvisited) edges, not total edges.
-            let remainingEdges = graph.remainingEdges(visited: visited)
+            remainingEdges = max(0, remainingEdges - frontierEdges)
 
             if !useBottomUp {
                 if DirectionOptimizingBFS.shouldSwitchToBottomUp(
@@ -117,6 +120,7 @@ enum ParallelBFS {
                     frontier: frontier,
                     graph: graph,
                     visited: visited,
+                    unvisitedCount: graph.nodeCount - visitedCount,
                     maxConcurrency: configuration.maxConcurrency
                 )
             } else {
@@ -127,6 +131,7 @@ enum ParallelBFS {
                     maxConcurrency: configuration.maxConcurrency
                 )
             }
+            visitedCount += frontier.count
         }
 
         return Set(visited.allSetBits())
@@ -150,7 +155,7 @@ enum ParallelBFS {
         return await ParallelFrontierExpansion.expandParallel(
             frontier: frontier,
             maxConcurrency: maxConcurrency,
-            getNeighbors: { graph.adjacency[$0] },
+            getNeighbors: { graph.neighbors(of: $0).map(Int.init) },
             testAndSetVisited: { visited.testAndSet($0) }
         )
     }
@@ -163,8 +168,11 @@ enum ParallelBFS {
         var nextFrontier: [Int] = []
 
         for node in frontier {
-            for neighbor in graph.adjacency[node] where visited.testAndSet(neighbor) {
-                nextFrontier.append(neighbor)
+            for target in graph.neighbors(of: node) {
+                let neighbor = Int(target)
+                if visited.testAndSet(neighbor) {
+                    nextFrontier.append(neighbor)
+                }
             }
         }
 
@@ -180,6 +188,7 @@ enum ParallelBFS {
         frontier: [Int],
         graph: DenseGraph,
         visited: AtomicBitmap,
+        unvisitedCount: Int,
         maxConcurrency: Int
     ) async -> [Int] {
         var frontierBits = [Bool](repeating: false, count: graph.nodeCount)
@@ -187,8 +196,6 @@ enum ParallelBFS {
             frontierBits[index] = true
         }
         let frontierBitmap = frontierBits
-
-        let unvisitedCount = graph.nodeCount - visited.popCount
         if unvisitedCount < maxConcurrency * 2 {
             return bottomUpStepSequential(
                 nodeCount: graph.nodeCount,
@@ -208,8 +215,8 @@ enum ParallelBFS {
                     for node in chunk {
                         guard !visited.test(node) else { continue }
 
-                        for predecessor in graph.reverseAdjacency[node]
-                        where frontierBitmap[predecessor] {
+                        for pred32 in graph.predecessors(of: node)
+                        where frontierBitmap[Int(pred32)] {
                             if visited.testAndSet(node) {
                                 localNext.append(node)
                             }
@@ -239,7 +246,7 @@ enum ParallelBFS {
         for node in 0..<nodeCount {
             guard !visited.test(node) else { continue }
 
-            for predecessor in graph.reverseAdjacency[node] where frontierBitmap[predecessor] {
+            for pred32 in graph.predecessors(of: node) where frontierBitmap[Int(pred32)] {
                 if visited.testAndSet(node) {
                     nextFrontier.append(node)
                 }
