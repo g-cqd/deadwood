@@ -9,18 +9,17 @@ carry the same list as a CycloneDX SBOM (`*.sbom.cdx.json`).
 
 | Package | Version | Revision | Direct | License | Source |
 | --- | --- | --- | --- | --- | --- |
-| `aemi` | — | `4a09fe9f7d8a` | no | MIT | <https://github.com/Aemi-Studio/aemi.git> |
-| `aemijson` | — | `32d0bf127de7` | yes | MIT | <https://github.com/g-cqd/AemiJSON.git> |
-| `aemiprotobuf` | — | `49a3d23c1811` | yes | MIT | <https://github.com/g-cqd/AemiProtobuf.git> |
-| `aemiregex` | — | `bf1bfe261c2d` | yes | MIT | <https://github.com/g-cqd/AemiRegex.git> |
-| `analyzerkit` | — | `fe2b8149a98d` | yes | MIT | <https://github.com/g-cqd/analyzerkit.git> |
+| `aemi` | — | `3086356640a9` | no | MIT | <https://github.com/g-cqd/Aemi.git> |
+| `aemijson` | — | `b0a21e0f42ee` | yes | MIT | <https://github.com/g-cqd/AemiJSON.git> |
+| `aemiprotobuf` | — | `e1d51a7d71c2` | yes | MIT | <https://github.com/g-cqd/AemiProtobuf.git> |
+| `aemiregex` | — | `40377392114d` | yes | MIT | <https://github.com/g-cqd/AemiRegex.git> |
+| `analyzerkit` | — | `aee136848623` | yes | MIT | <https://github.com/g-cqd/AnalyzerKit.git> |
 | `indexstore-db` | — | `0390867818c2` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/swiftlang/indexstore-db.git> |
 | `swift-argument-parser` | 1.8.2 | `6a52f3251125` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-argument-parser.git> |
 | `swift-asn1` | 1.7.4 | `917b472dbe53` | no | Apache-2.0 | <https://github.com/apple/swift-asn1.git> |
 | `swift-collections` | 1.7.6 | `88754449ab76` | no | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-collections.git> |
 | `swift-crypto` | 5.2.0 | `b0b1963823fe` | no | Apache-2.0 | <https://github.com/apple/swift-crypto.git> |
 | `swift-lmdb` | — | `7f4ee9451099` | no | OLDAP-2.8 | <https://github.com/swiftlang/swift-lmdb.git> |
-| `swift-log` | 1.17.2 | `c7413d967b97` | no | Apache-2.0 | <https://github.com/apple/swift-log.git> |
 | `swift-subprocess` | 1.0.2 | `dbe21bd7dfd4` | no | Apache-2.0 | <https://github.com/swiftlang/swift-subprocess.git> |
 | `swift-syntax` | 604.0.0 | `050f1a346fbb` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/swiftlang/swift-syntax.git> |
 | `swift-system` | 1.9.0 | `640e5755b582` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-system.git> |

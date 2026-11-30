@@ -1,12 +1,12 @@
 {
-  "originHash" : "ea915ecb5e10b501ecdf751937eecf6977115699cf382d09552e1b384705a05b",
+  "originHash" : "6686a723af650886270f7b07699db2e02504267514af248c2263cf01d8eee83c",
   "pins" : [
     {
       "identity" : "aemi",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/Aemi-Studio/aemi.git",
+      "location" : "https://github.com/g-cqd/Aemi.git",
       "state" : {
-        "revision" : "4a09fe9f7d8a0d3d3b0b406456e842eb7064a654"
+        "revision" : "3086356640a9d5128a5fb460058c84c8ef1e7530"
       }
     },
     {
@@ -14,7 +14,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiJSON.git",
       "state" : {
-        "revision" : "32d0bf127de787da81b3d606931556317dff5b1d"
+        "revision" : "b0a21e0f42ee2490931fa12fd0f8e2c78ed3e127"
       }
     },
     {
@@ -22,7 +22,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiProtobuf.git",
       "state" : {
-        "revision" : "49a3d23c1811a5ca2fbe88f67b71c2e6f1c899dc"
+        "revision" : "e1d51a7d71c20f8440c4ccce7d687e8dee7ba8a7"
       }
     },
     {
@@ -30,15 +30,15 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiRegex.git",
       "state" : {
-        "revision" : "bf1bfe261c2d10642cfd87e2822797df45298a03"
+        "revision" : "40377392114d22be1af942a03b4fb8d235026363"
       }
     },
     {
       "identity" : "analyzerkit",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/g-cqd/analyzerkit.git",
+      "location" : "https://github.com/g-cqd/AnalyzerKit.git",
       "state" : {
-        "revision" : "fe2b8149a98d2d178d4c6180246ed5970942b97d"
+        "revision" : "aee136848623449d931c378d15bd4c3e3f4ac161"
       }
     },
     {
@@ -92,15 +92,6 @@
       "state" : {
         "branch" : "main",
         "revision" : "7f4ee94510991a1dd30afe62a632bdd169e1ea70"
-      }
-    },
-    {
-      "identity" : "swift-log",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-log.git",
-      "state" : {
-        "revision" : "c7413d967b97aae67c46452bf7645bdb7b200e8e",
-        "version" : "1.17.2"
       }
     },
     {
