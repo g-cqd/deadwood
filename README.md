@@ -65,7 +65,7 @@ configuration, CI, reports, the index store.
 
 deadwood is one of a family of analyzers with the same options and reports:
 [arcleak](https://github.com/g-cqd/arcleak) (leaks), [dolly](https://github.com/g-cqd/dolly) (duplicated code),
-[fcheck](https://github.com/g-cqd/fcheck) and [modeler](https://github.com/g-cqd/modeler).
+and [fcheck](https://github.com/g-cqd/fcheck) (models and proof citations).
 
 [MIT](LICENSE)
 
