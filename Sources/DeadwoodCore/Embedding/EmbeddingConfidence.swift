@@ -68,21 +68,4 @@
             return scores
         }
     }
-
-    // MARK: - SearchMath
-
-    /// Compatibility shim forwarding directly to `AemiKernel.VectorMath` (SIMD NEON / AVX2+FMA).
-    enum SearchMath {
-        static func l2Normalized(_ vector: [Float]) -> [Float] {
-            VectorMath.normalized(vector)
-        }
-
-        static func cosine(_ lhs: [Float], _ rhs: [Float]) -> Float {
-            guard !lhs.isEmpty, lhs.count == rhs.count else {
-                let count = min(lhs.count, rhs.count)
-                return count > 0 ? VectorMath.dot(Array(lhs.prefix(count)), Array(rhs.prefix(count))) : 0
-            }
-            return VectorMath.dot(lhs, rhs)
-        }
-    }
 #endif

@@ -18,11 +18,6 @@
             #expect(a == b)  // deterministic
         }
 
-        @Test func cosineOfIdenticalVectorsIsOne() {
-            let vector = SearchMath.l2Normalized([1, 2, 3, 4])
-            #expect(abs(SearchMath.cosine(vector, vector) - 1) < 1e-5)
-        }
-
         @Test func outlierScoresHigherThanTheCluster() async {
             // Three near-identical snippets plus one very different: the outlier
             // must score at least as anomalous as any cluster member.

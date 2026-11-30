@@ -21,13 +21,6 @@ func chunkedRanges(count: Int, chunkSize: Int) -> [Range<Int>] {
     return ranges
 }
 
-extension Array {
-    /// Contiguous slices of at most `chunkSize` elements, in order.
-    func chunkedSlices(chunkSize: Int) -> [ArraySlice<Element>] {
-        chunkedRanges(count: count, chunkSize: chunkSize).map { self[$0] }
-    }
-}
-
 // MARK: - ArrayQueue (replaces `Deque` for FIFO use)
 
 /// FIFO queue over a plain array with a moving head index: amortized O(1)

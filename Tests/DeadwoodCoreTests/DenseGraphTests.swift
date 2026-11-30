@@ -41,11 +41,11 @@ struct DenseGraphTests {
             roots: []
         )
 
-        #expect(graph.reverseAdjacency[1].contains(0))
-        #expect(graph.reverseAdjacency[2].contains(0))
-        #expect(graph.reverseAdjacency[2].contains(1))
-        #expect(graph.reverseAdjacency[2].count == 2)
-        #expect(graph.reverseAdjacency[0].isEmpty)
+        #expect(graph.predecessors(of: 1).contains(0))
+        #expect(graph.predecessors(of: 2).contains(0))
+        #expect(graph.predecessors(of: 2).contains(1))
+        #expect(graph.predecessors(of: 2).count == 2)
+        #expect(graph.predecessors(of: 0).isEmpty)
     }
 
     @Test("Root indices correctly identified")

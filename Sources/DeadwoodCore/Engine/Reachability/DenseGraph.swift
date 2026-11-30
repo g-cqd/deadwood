@@ -117,13 +117,9 @@ struct DenseGraph: Sendable {
         reverseEdges[Int(reverseOffsets[node])..<Int(reverseOffsets[node + 1])]
     }
 
-    /// Compatibility views for unit tests inspecting adjacency lists directly.
+    /// Compatibility view for unit tests inspecting adjacency lists directly.
     var adjacency: [[Int]] {
         (0..<nodeCount).map { neighbors(of: $0).map(Int.init) }
-    }
-
-    var reverseAdjacency: [[Int]] {
-        (0..<nodeCount).map { predecessors(of: $0).map(Int.init) }
     }
 
     /// Total edges out of a set of nodes (direction-optimizing heuristic, O(|nodes|)).
