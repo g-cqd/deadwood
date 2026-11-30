@@ -106,6 +106,11 @@ struct StaticAnalyzer: Sendable {
     static func aggregate(_ results: [FileAnalysisResult], files: [String]) -> AnalysisResult {
         var declarationIndex = DeclarationIndex()
         var referenceIndex = ReferenceIndex()
+        declarationIndex.reserveCapacity(results.reduce(0) { $0 + $1.declarations.count })
+        referenceIndex.reserveCapacity(
+            results.reduce(0) { $0 + $1.references.count },
+            fileCount: results.count
+        )
         var scopeTree = ScopeTree()
         var stringOccurrences: [String: [SourceLocation]] = [:]
         var commentTokens: Set<String> = []

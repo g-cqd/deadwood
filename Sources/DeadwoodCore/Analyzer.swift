@@ -153,9 +153,20 @@ public struct Analyzer: Sendable {
             return report
         }
 
-        // Aggregate the corpus and run detection.
+        // Aggregate the corpus and run detection. Release the per-file `declarations`/`references` buffers as soon as
+        // `result` holds the indexed corpus, keeping only the lightweight post-reachability artifacts (dead branches,
+        // degraded notes, suppression directives) to minimize peak RSS during graph construction.
         let engineConfig = engineConfiguration(mode: .reachability)
         let result = StaticAnalyzer.aggregate(perFile.map(\.facts), files: analyzedPaths)
+        let deadBranches = perFile.flatMap(\.deadBranches)
+        let perFileDegraded = perFile.flatMap { artifacts in
+            artifacts.degraded.map { AnalysisReport.DegradedFile(path: artifacts.path, detail: $0, skipped: false) }
+        }
+        let tables = Dictionary(
+            perFile.map { ($0.path, SuppressionTable(directives: $0.directives)) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        perFile.removeAll(keepingCapacity: false)
         let entryPoints = Self.systemEntryPoints(in: projectFiles)
         report.notes.append(contentsOf: entryPoints.notes)
         let context = CorpusContext(result: result, systemEntryPoints: entryPoints.typeNames)
@@ -193,7 +204,7 @@ public struct Analyzer: Sendable {
             }
         }
         unused.append(contentsOf: detector.detectAssignOnly(result: result, context: context))
-        unused.append(contentsOf: perFile.flatMap(\.deadBranches))
+        unused.append(contentsOf: deadBranches)
         report.notes.append(
             contentsOf: Self.dropGenerated(
                 from: &unused,
@@ -205,19 +216,11 @@ public struct Analyzer: Sendable {
         // Surface per-file degraded-analysis notes (e.g. over-bound
         // functions the dead-branch pass skipped): the rest of the file was
         // analyzed, so none of them marks the file skipped.
-        for artifacts in perFile {
-            for note in artifacts.degraded {
-                report.degradedFiles.append(.init(path: artifacts.path, detail: note, skipped: false))
-            }
-        }
+        report.degradedFiles.append(contentsOf: perFileDegraded)
 
         // Map to findings and apply per-file suppression tables.
         let mapper = FindingMapper(configuration: configuration, mode: .reachability)
         let findings = mapper.findings(from: unused, context: context)
-        let tables = Dictionary(
-            perFile.map { ($0.path, SuppressionTable(directives: $0.directives)) },
-            uniquingKeysWith: { first, _ in first }
-        )
         let regions = engineConfig.regionSelection
         for finding in findings {
             let lineRegion = context.region(ofLine: finding.line, inFile: finding.path)

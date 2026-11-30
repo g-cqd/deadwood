@@ -11,24 +11,34 @@ typealias SourceRange = SymbolRange
 // MARK: - DeclarationIndex
 
 /// Index of declarations for fast lookup.
+///
+/// Stores `Declaration` values once in `declarations` and keeps `Int32` index buckets by kind instead of duplicating
+/// every `Declaration` struct.
 struct DeclarationIndex: Sendable {
-    /// All declarations.
+    /// All declarations (single backing store).
     private(set) var declarations: [Declaration] = []
 
-    /// Declarations indexed by kind.
-    private(set) var byKind: [DeclarationKind: [Declaration]] = [:]
+    /// Declaration indices into `declarations` keyed by kind.
+    private var indicesByKind: [DeclarationKind: [Int32]] = [:]
 
     init() {}
 
+    /// Reserve backing capacity when total declaration count is known up front.
+    mutating func reserveCapacity(_ count: Int) {
+        declarations.reserveCapacity(count)
+    }
+
     /// Add a declaration to the index.
     mutating func add(_ declaration: Declaration) {
+        let index = Int32(declarations.count)
         declarations.append(declaration)
-        byKind[declaration.kind, default: []].append(declaration)
+        indicesByKind[declaration.kind, default: []].append(index)
     }
 
     /// Find declarations of a specific kind.
     func find(kind: DeclarationKind) -> [Declaration] {
-        byKind[kind] ?? []
+        guard let indices = indicesByKind[kind] else { return [] }
+        return indices.map { declarations[Int($0)] }
     }
 }
 

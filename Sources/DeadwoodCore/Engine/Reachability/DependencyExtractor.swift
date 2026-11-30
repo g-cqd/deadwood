@@ -110,9 +110,9 @@ struct DependencyExtractor: Sendable {
         // every sorted reference, aligned by index.
         var sortedRefsMutable: [String: [Reference]] = [:]
         var refLevelsMutable: [String: [UInt8]] = [:]
-        sortedRefsMutable.reserveCapacity(result.references.byFile.count)
-        for (file, refs) in result.references.byFile {
-            let sorted = refs.sorted { $0.location.line < $1.location.line }
+        sortedRefsMutable.reserveCapacity(result.references.filesWithReferences.count)
+        for file in result.references.filesWithReferences {
+            let sorted = result.references.find(inFile: file).sorted { $0.location.line < $1.location.line }
             sortedRefsMutable[file] = sorted
             if recordingRegionLevels, context.hasCodeRegions(inFile: file) {
                 refLevelsMutable[file] = sorted.map {
