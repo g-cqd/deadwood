@@ -1,3 +1,5 @@
+internal import ControlFlow
+
 //  Lifted from SwiftStaticAnalysis (MIT) — UnusedCodeDetector/Reachability/ParallelBFS.swift.
 //  Changes during the lift: `chunks(ofCount:)` replaced by CollectionShims,
 //  `BitArray` frontier replaced by `[Bool]`, and the stats-collecting

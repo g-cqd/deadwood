@@ -40,7 +40,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/g-cqd/analyzerkit.git",
-            revision: "7924b00730913812aa9b0257c136a8508dd029a0"
+            revision: "10e7d19790f71db93b8c885640eecb9b333724b0"
         ),
     ],
     targets: [
@@ -57,6 +57,7 @@ let package = Package(
                 .product(name: "Suppression", package: "analyzerkit"),
                 .product(name: "ReportSupport", package: "analyzerkit"),
                 .product(name: "SemanticEmbedding", package: "analyzerkit"),
+                .product(name: "ControlFlow", package: "analyzerkit"),
                 .product(name: "SwiftSyntax", package: "swift-syntax"),
                 .product(name: "SwiftParser", package: "swift-syntax"),
                 .product(name: "SwiftOperators", package: "swift-syntax"),

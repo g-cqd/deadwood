@@ -1,3 +1,5 @@
+internal import ControlFlow
+
 //  Lifted from SwiftStaticAnalysis (MIT) — UnusedCodeDetector/Reachability/DenseGraph.swift.
 //  Changes during the lift: `BitArray` (swift-collections) replaced by
 //  `[Bool]`, the sequential BFS queue rides `ArrayQueue`, and the debug
