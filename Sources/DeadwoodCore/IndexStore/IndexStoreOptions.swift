@@ -23,18 +23,24 @@ public struct IndexStoreOptions: Sendable, Equatable {
     /// `--verbose`: the index summary also counts the symbols with no index reference, a pass of its own (D5).
     public var verbose: Bool
 
+    /// Whether the caller required the index store (`--identity index`): without a usable store the run reports
+    /// `AnalysisReport.indexUnavailable` instead of falling back to name-based reachability.
+    public var required: Bool
+
     public init(
         enabled: Bool = false,
         explicitPath: String? = nil,
         autoBuild: Bool = false,
         cacheRoot: String? = nil,
-        verbose: Bool = false
+        verbose: Bool = false,
+        required: Bool = false
     ) {
         self.enabled = enabled
         self.explicitPath = explicitPath
         self.autoBuild = autoBuild
         self.cacheRoot = cacheRoot
         self.verbose = verbose
+        self.required = required
     }
 
     /// The default: index mode off — today's syntax behavior, byte-identical.

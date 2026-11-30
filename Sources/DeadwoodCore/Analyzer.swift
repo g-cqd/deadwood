@@ -169,6 +169,10 @@ public struct Analyzer: Sendable {
             detector: detector,
             indexStore: indexStore
         )
+        if let unavailable = reachability.unavailable {
+            report.indexUnavailable = unavailable
+            return report
+        }
         report.notes.append(contentsOf: reachability.notes)
         report.uncoveredFiles = reachability.uncovered
         var unused = reachability.unused
@@ -339,9 +343,9 @@ public struct Analyzer: Sendable {
         files: [String],
         detector: UnusedCodeDetector,
         indexStore: IndexStoreOptions
-    ) async -> (unused: [UnusedCode], notes: [String], uncovered: [SkippedFile]) {
+    ) async -> (unused: [UnusedCode], notes: [String], uncovered: [SkippedFile], unavailable: String?) {
         guard indexStore.enabled else {
-            return (await detector.detectUnused(in: result, context: context), [], [])
+            return (await detector.detectUnused(in: result, context: context), [], [], nil)
         }
 
         #if canImport(IndexStoreDB)
@@ -354,6 +358,9 @@ public struct Analyzer: Sendable {
                 indexStore: indexStore
             )
         #else
+            if indexStore.required {
+                return ([], [], [], "the index store is macOS-only")
+            }
             // IndexStoreDB isn't available on this platform (Linux): honor the
             // opt-in with a clear note, then run the syntax oracle.
             let syntax = await detector.detectUnused(in: result, context: context)
@@ -364,7 +371,8 @@ public struct Analyzer: Sendable {
                         + "reachability on this platform, which can conflate same-named declarations across "
                         + "modules. Run the analysis on macOS to use the index store."
                 ],
-                []
+                [],
+                nil
             )
         #endif
     }
@@ -380,7 +388,7 @@ public struct Analyzer: Sendable {
             files: [String],
             detector: UnusedCodeDetector,
             indexStore: IndexStoreOptions
-        ) async -> (unused: [UnusedCode], notes: [String], uncovered: [SkippedFile]) {
+        ) async -> (unused: [UnusedCode], notes: [String], uncovered: [SkippedFile], unavailable: String?) {
             let cwd = FileManager.default.currentDirectoryPath
             let projectRoot = IndexProjectLocator.projectRoot(for: files, fallback: cwd)
             let manager = IndexStoreFallbackManager(
@@ -403,8 +411,11 @@ public struct Analyzer: Sendable {
 
             switch outcome {
             case .fallback(let reason):
+                if indexStore.required {
+                    return ([], [], [], reason.description)
+                }
                 let syntax = await detector.detectUnused(in: result, context: context)
-                return (syntax, ["\(ToolInfo.name): \(reason.description)"], [])
+                return (syntax, ["\(ToolInfo.name): \(reason.description)"], [], nil)
 
             case .index(let reader, let stale):
                 let path = reader.indexStorePath
@@ -435,6 +446,11 @@ public struct Analyzer: Sendable {
                 // root, unbuilt files). Using it would mark everything
                 // reachable and silently hide real dead code — fall back.
                 guard reach.resolvedCount > 0 || declarations.isEmpty else {
+                    if indexStore.required {
+                        return (
+                            [], [], [], "index at \(path) does not cover the analyzed files (0 declarations resolved)"
+                        )
+                    }
                     let syntax = await detector.detectUnused(in: result, context: context)
                     return (
                         syntax,
@@ -445,7 +461,8 @@ public struct Analyzer: Sendable {
                                 + "store built from this project (for an Xcode project, its DerivedData "
                                 + "Index.noindex/DataStore) after building or testing it."
                         ],
-                        []
+                        [],
+                        nil
                     )
                 }
 
@@ -527,7 +544,7 @@ public struct Analyzer: Sendable {
                             + "declarations by name, and their uses count by name — re-run the build"
                     )
                 }
-                return (unused, notes, coverage.skippedFiles)
+                return (unused, notes, coverage.skippedFiles, nil)
             }
         }
     #endif

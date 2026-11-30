@@ -121,7 +121,8 @@ struct Analyze: AsyncParsableCommand {
             explicitPath: index.indexStorePath,
             autoBuild: index.indexStoreBuild,
             cacheRoot: cacheRoot(),
-            verbose: output.verbose
+            verbose: output.verbose,
+            required: index.required
         )
 
         var report = await Analyzer(configuration: configuration)
@@ -174,6 +175,10 @@ struct Analyze: AsyncParsableCommand {
         // A cancelled run analysed a partial corpus and therefore reports nothing.
         // That must never read as a clean gate — exit as an internal failure,
         // with nothing on stdout.
+        if let unavailable = report.indexUnavailable {
+            standardError.write(Data((IndexOptions.missingIndex(ToolInfo.name, reason: unavailable) + "\n").utf8))
+            throw ExitCode(ExitStatus.badConfiguration.rawValue)
+        }
         if report.wasCancelled {
             note("deadwood: run cancelled before the corpus was complete; no findings reported")
             throw ExitCode(ExitStatus.internalFailure.rawValue)

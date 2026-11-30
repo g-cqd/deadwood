@@ -34,6 +34,9 @@ public struct AnalysisReport: Sendable, Codable {
     /// Informational notes for stderr (e.g. the `--index-store` fallback
     /// message, or a one-line index summary). Never affects exit status.
     public var notes: [String] = []
+    /// Set when the caller required an index store (`--identity index`) and none could be opened. Not encoded; the CLI
+    /// exits 78 without writing a report.
+    public var indexUnavailable: String? = nil
     /// Files classified by path conventions although a project encloses them. Not encoded; the envelope's run notes
     /// carry them.
     public var classificationIssues: [ClassificationIssue] = []

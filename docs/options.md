@@ -74,6 +74,7 @@ Shared groups: Input (`--config`, `--exclude-path`, `--include-regions`, `--excl
 | `--index-store` |  | Use the compiler's index store (macOS), discovered for the project. |
 | `--index-store-path <path>` |  | The index store to use; implies --index-store. |
 | `--index-store-build` |  | Build the project for an index store when none is found; implies --index-store. |
+| `--identity <mode>` | `syntactic` | How calls and type names are resolved: `syntactic` (default: only where the source proves it) or `index` (from the index store, required; implies `--index-store` and exits 78 without one). |
 
 | Experimental | Default | What it does |
 | --- | --- | --- |
