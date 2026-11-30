@@ -13,14 +13,14 @@ carry the same list as a CycloneDX SBOM (`*.sbom.cdx.json`).
 | `aemijson` | — | `4d3fd43b0288` | yes | MIT | <https://github.com/g-cqd/AemiJSON.git> |
 | `aemiprotobuf` | — | `efc7459260bc` | yes | MIT | <https://github.com/g-cqd/AemiProtobuf.git> |
 | `aemiregex` | — | `8ab37203ae3d` | yes | MIT | <https://github.com/g-cqd/AemiRegex.git> |
-| `analyzerkit` | — | `d59eed1cd235` | yes | MIT | <https://github.com/g-cqd/analyzerkit.git> |
+| `analyzerkit` | — | `7089a3e113b7` | yes | MIT | <https://github.com/g-cqd/analyzerkit.git> |
 | `indexstore-db` | — | `0390867818c2` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/swiftlang/indexstore-db.git> |
 | `swift-argument-parser` | 1.8.2 | `6a52f3251125` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-argument-parser.git> |
 | `swift-asn1` | 1.7.4 | `917b472dbe53` | no | Apache-2.0 | <https://github.com/apple/swift-asn1.git> |
-| `swift-collections` | 1.7.5 | `f96b909e1a9e` | no | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-collections.git> |
+| `swift-collections` | 1.7.6 | `88754449ab76` | no | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-collections.git> |
 | `swift-crypto` | 5.2.0 | `b0b1963823fe` | no | Apache-2.0 | <https://github.com/apple/swift-crypto.git> |
 | `swift-lmdb` | — | `7f4ee9451099` | no | OLDAP-2.8 | <https://github.com/swiftlang/swift-lmdb.git> |
 | `swift-log` | 1.17.2 | `c7413d967b97` | no | Apache-2.0 | <https://github.com/apple/swift-log.git> |
 | `swift-subprocess` | 1.0.2 | `dbe21bd7dfd4` | no | Apache-2.0 | <https://github.com/swiftlang/swift-subprocess.git> |
 | `swift-syntax` | 604.0.0 | `050f1a346fbb` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/swiftlang/swift-syntax.git> |
-| `swift-system` | 1.8.1 | `869129b7bf4e` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-system.git> |
+| `swift-system` | 1.9.0 | `640e5755b582` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-system.git> |
