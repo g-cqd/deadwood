@@ -3,14 +3,14 @@
 ## As a pull-request gate
 
 Analyze the whole repository and scope the report to the change. Handing deadwood only the changed files makes live code look
-dead ([why](https://github.com/g-cqd/analyzerkit/blob/main/docs/analyzer-contract.md#scoping-a-report-to-some-files)).
+dead ([why](https://github.com/g-cqd/AnalyzerKit/blob/main/docs/analyzer-contract.md#scoping-a-report-to-some-files)).
 
 ```sh
 git diff --name-only origin/main... -- '*.swift' > changed.txt
 deadwood analyze . --only-from changed.txt --baseline .deadwood-baseline.json --strict
 ```
 
-For code scanning, add `--format sarif --relative-to .` and upload the result ([SARIF](https://github.com/g-cqd/analyzerkit/blob/main/docs/analyzer-contract.md#sarif)). A composite GitHub Action
+For code scanning, add `--format sarif --relative-to .` and upload the result ([SARIF](https://github.com/g-cqd/AnalyzerKit/blob/main/docs/analyzer-contract.md#sarif)). A composite GitHub Action
 (`action.yml`) builds deadwood, analyzes, and uploads it.
 
 ## Only new findings, above a confidence

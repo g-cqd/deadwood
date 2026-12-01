@@ -1,7 +1,7 @@
 # Configuration
 
 deadwood reads `.deadwood.json`, or a `"deadwood"` section of the shared `.swift-analyzers.json`
-([how files are found and merged](https://github.com/g-cqd/analyzerkit/blob/main/docs/analyzer-contract.md#configuration)).
+([how files are found and merged](https://github.com/g-cqd/AnalyzerKit/blob/main/docs/analyzer-contract.md#configuration)).
 
 ```json
 {
@@ -22,6 +22,6 @@ deadwood reads `.deadwood.json`, or a `"deadwood"` section of the shared `.swift
 | `exclude` | Paths to leave out of the **report**. They are still read, so what they use stays used. A pattern with `*`, `?` or `[` is a glob from the configuration's directory; any other is a substring. |
 | `production` | Turn on [production mode](getting-started.md#production-mode). |
 | `testsGlob` | One pattern that decides which files are tests in production mode. |
-| `includeRegions`, `excludeRegions` | Shared; see [regions](https://github.com/g-cqd/analyzerkit/blob/main/docs/analyzer-contract.md#regions). |
+| `includeRegions`, `excludeRegions` | Shared; see [regions](https://github.com/g-cqd/AnalyzerKit/blob/main/docs/analyzer-contract.md#regions). |
 
 Rules default to `warning`, except `preview-only` and `debug-only`, which are notes. No rule is an error by default.

@@ -1,5 +1,5 @@
 {
-  "$schema" : "https:\/\/json.schemastore.org\/sarif-2.1.0.json",
+  "$schema" : "https://json.schemastore.org/sarif-2.1.0.json",
   "runs" : [
     {
       "columnKind" : "utf16CodeUnits",
@@ -10,7 +10,7 @@
       ],
       "originalUriBaseIds" : {
         "SRCROOT" : {
-          "uri" : "file:\/\/\/SRCROOT\/"
+          "uri" : "file:///SRCROOT/"
         }
       },
       "results" : [
@@ -20,7 +20,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/AcceptedDebt.swift",
+                  "uri" : "Fixtures/Clean/AcceptedDebt.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -34,7 +34,7 @@
             "text" : "function 'keepalive()' is only used by dead code: futureEntryPoint() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "a72cb963fe6a353b"
+            "deadwood/v1" : "a72cb963fe6a353b"
           },
           "properties" : {
             "confidence" : "medium"
@@ -47,7 +47,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/CodableRawEnum.swift",
+                  "uri" : "Fixtures/Clean/CodableRawEnum.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -61,7 +61,7 @@
             "text" : "enum 'Status' is only used by dead code: isKnownStatus(_:) — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "e996dc428fa6b571"
+            "deadwood/v1" : "e996dc428fa6b571"
           },
           "properties" : {
             "confidence" : "medium"
@@ -74,7 +74,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/CodableRawEnum.swift",
+                  "uri" : "Fixtures/Clean/CodableRawEnum.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -88,7 +88,7 @@
             "text" : "enum 'LegacyCode' is only used by dead code: isLegacy(_:) — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "6b23db4b1ede9d30"
+            "deadwood/v1" : "6b23db4b1ede9d30"
           },
           "properties" : {
             "confidence" : "medium"
@@ -101,7 +101,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/CodableRawEnum.swift",
+                  "uri" : "Fixtures/Clean/CodableRawEnum.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -115,7 +115,7 @@
             "text" : "function 'isKnownStatus(_:)' is never referenced from any entry point — confidence medium — no reference found; 1 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "8d9981fd45c4edb4"
+            "deadwood/v1" : "8d9981fd45c4edb4"
           },
           "properties" : {
             "confidence" : "medium"
@@ -128,7 +128,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/CodableRawEnum.swift",
+                  "uri" : "Fixtures/Clean/CodableRawEnum.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -142,7 +142,7 @@
             "text" : "function 'isLegacy(_:)' is never referenced from any entry point — confidence medium — no reference found; 1 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "fade5e5ad4a0edc3"
+            "deadwood/v1" : "fade5e5ad4a0edc3"
           },
           "properties" : {
             "confidence" : "medium"
@@ -155,7 +155,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/OperatorFuncs.swift",
+                  "uri" : "Fixtures/Clean/OperatorFuncs.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -169,7 +169,7 @@
             "text" : "function 'total(_:_:)' is only used by dead code: alwaysTaken() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "323e9bd3c80f44b0"
+            "deadwood/v1" : "323e9bd3c80f44b0"
           },
           "properties" : {
             "confidence" : "medium"
@@ -182,7 +182,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/ProtocolWitnessChain.swift",
+                  "uri" : "Fixtures/Clean/ProtocolWitnessChain.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -196,7 +196,7 @@
             "text" : "protocol 'Greeter' is only used by dead code: English, French, greetings() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "b31fb224fd098ac4"
+            "deadwood/v1" : "b31fb224fd098ac4"
           },
           "properties" : {
             "confidence" : "medium"
@@ -209,7 +209,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/ProtocolWitnessChain.swift",
+                  "uri" : "Fixtures/Clean/ProtocolWitnessChain.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -223,7 +223,7 @@
             "text" : "struct 'English' is only used by dead code: greetings() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "b969169168f1aba7"
+            "deadwood/v1" : "b969169168f1aba7"
           },
           "properties" : {
             "confidence" : "medium"
@@ -236,7 +236,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/ProtocolWitnessChain.swift",
+                  "uri" : "Fixtures/Clean/ProtocolWitnessChain.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -250,7 +250,7 @@
             "text" : "struct 'French' is only used by dead code: greetings() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "561eea020b59f5fe"
+            "deadwood/v1" : "561eea020b59f5fe"
           },
           "properties" : {
             "confidence" : "medium"
@@ -263,7 +263,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/ProtocolWitnessChain.swift",
+                  "uri" : "Fixtures/Clean/ProtocolWitnessChain.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -277,7 +277,7 @@
             "text" : "function 'greetings()' is never referenced from any entry point — confidence medium — no reference found; 6 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "9500428b47117a6f"
+            "deadwood/v1" : "9500428b47117a6f"
           },
           "properties" : {
             "confidence" : "medium"
@@ -290,7 +290,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/ShorthandEnumCase.swift",
+                  "uri" : "Fixtures/Clean/ShorthandEnumCase.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -304,7 +304,7 @@
             "text" : "enum 'Mode' is only used by dead code: pick(_:) — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "f2bc507b6de336f1"
+            "deadwood/v1" : "f2bc507b6de336f1"
           },
           "properties" : {
             "confidence" : "medium"
@@ -317,7 +317,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/ShorthandEnumCase.swift",
+                  "uri" : "Fixtures/Clean/ShorthandEnumCase.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -331,7 +331,7 @@
             "text" : "function 'pick(_:)' is never referenced from any entry point — confidence medium — no reference found; 3 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "a2ba2b779bd9bdee"
+            "deadwood/v1" : "a2ba2b779bd9bdee"
           },
           "properties" : {
             "confidence" : "medium"
@@ -344,7 +344,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/SwiftUIFalsePositives.swift",
+                  "uri" : "Fixtures/Clean/SwiftUIFalsePositives.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -358,7 +358,7 @@
             "text" : "class 'ConcreteViewModel' is never referenced from any entry point — confidence medium — no reference found; also named in a comment, possibly commented-out code to delete with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "2da5d77d0cdea56f"
+            "deadwood/v1" : "2da5d77d0cdea56f"
           },
           "properties" : {
             "confidence" : "medium"
@@ -371,7 +371,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/SwiftUIFalsePositives.swift",
+                  "uri" : "Fixtures/Clean/SwiftUIFalsePositives.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -385,7 +385,7 @@
             "text" : "property 'age' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "ff82a4baf002273c"
+            "deadwood/v1" : "ff82a4baf002273c"
           },
           "properties" : {
             "confidence" : "medium"
@@ -398,7 +398,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/SwiftUIFalsePositives.swift",
+                  "uri" : "Fixtures/Clean/SwiftUIFalsePositives.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -412,7 +412,7 @@
             "text" : "struct 'APIResponse' is never referenced from any entry point — confidence medium — no reference found; also named in a comment, possibly commented-out code to delete with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "5a1e0c0a59977315"
+            "deadwood/v1" : "5a1e0c0a59977315"
           },
           "properties" : {
             "confidence" : "medium"
@@ -425,7 +425,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/SwiftUIFalsePositives.swift",
+                  "uri" : "Fixtures/Clean/SwiftUIFalsePositives.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -439,7 +439,7 @@
             "text" : "class 'DataService' is never referenced from any entry point — confidence medium — no reference found; also named in a comment, possibly commented-out code to delete with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "7335ce1181f45404"
+            "deadwood/v1" : "7335ce1181f45404"
           },
           "properties" : {
             "confidence" : "medium"
@@ -452,7 +452,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/SwiftUIFalsePositives.swift",
+                  "uri" : "Fixtures/Clean/SwiftUIFalsePositives.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -466,7 +466,7 @@
             "text" : "struct 'ThemeColorKey' is only used by dead code: themeColor — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "eaec0fdc97c2ca61"
+            "deadwood/v1" : "eaec0fdc97c2ca61"
           },
           "properties" : {
             "confidence" : "medium"
@@ -479,7 +479,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/SwiftUIFalsePositives.swift",
+                  "uri" : "Fixtures/Clean/SwiftUIFalsePositives.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -493,7 +493,7 @@
             "text" : "property 'themeColor' is never referenced from any entry point — confidence medium — no reference found; 1 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "b995e4bc85158670"
+            "deadwood/v1" : "b995e4bc85158670"
           },
           "properties" : {
             "confidence" : "medium"
@@ -506,7 +506,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/SwiftUIFalsePositives.swift",
+                  "uri" : "Fixtures/Clean/SwiftUIFalsePositives.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -520,7 +520,7 @@
             "text" : "struct 'ArrayBuilder' is only used by dead code: makeArray(content:) — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "e551cee56cbd5ddf"
+            "deadwood/v1" : "e551cee56cbd5ddf"
           },
           "properties" : {
             "confidence" : "medium"
@@ -533,7 +533,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/SwiftUIFalsePositives.swift",
+                  "uri" : "Fixtures/Clean/SwiftUIFalsePositives.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -547,7 +547,7 @@
             "text" : "function 'makeArray(content:)' is never referenced from any entry point — confidence medium — no reference found; 1 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "dff5a0a1a40137da"
+            "deadwood/v1" : "dff5a0a1a40137da"
           },
           "properties" : {
             "confidence" : "medium"
@@ -560,7 +560,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/SwiftUIFalsePositives.swift",
+                  "uri" : "Fixtures/Clean/SwiftUIFalsePositives.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -574,7 +574,7 @@
             "text" : "class 'ExpensiveResource' is never referenced from any entry point — confidence medium — no reference found; also named in a comment, possibly commented-out code to delete with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "a322261fb493ca4b"
+            "deadwood/v1" : "a322261fb493ca4b"
           },
           "properties" : {
             "confidence" : "medium"
@@ -587,7 +587,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/SwiftUIFalsePositives.swift",
+                  "uri" : "Fixtures/Clean/SwiftUIFalsePositives.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -601,7 +601,7 @@
             "text" : "property 'isEnabled' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "8cdebdebd52c1ab"
+            "deadwood/v1" : "8cdebdebd52c1ab"
           },
           "properties" : {
             "confidence" : "medium"
@@ -614,7 +614,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/SwiftUIViewsAreRoots.swift",
+                  "uri" : "Fixtures/Clean/SwiftUIViewsAreRoots.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -628,7 +628,7 @@
             "text" : "method 'unusedStyle()' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "bb908d459d0745c"
+            "deadwood/v1" : "bb908d459d0745c"
           },
           "properties" : {
             "confidence" : "medium"
@@ -641,7 +641,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Clean\/Trivial.swift",
+                  "uri" : "Fixtures/Clean/Trivial.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -655,7 +655,7 @@
             "text" : "function 'distanceSquared(_:_:)' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "e80600b5b7bb50a0"
+            "deadwood/v1" : "e80600b5b7bb50a0"
           },
           "properties" : {
             "confidence" : "medium"
@@ -668,7 +668,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/DeadBranch.swift",
+                  "uri" : "Fixtures/Findings/DeadBranch.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -682,7 +682,7 @@
             "text" : "function 'selectPath(_:)' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "d3c140078f4165a6"
+            "deadwood/v1" : "d3c140078f4165a6"
           },
           "properties" : {
             "confidence" : "medium"
@@ -695,7 +695,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/DeadBranch.swift",
+                  "uri" : "Fixtures/Findings/DeadBranch.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -709,7 +709,7 @@
             "text" : "condition 'false' is provably false — the true branch never executes — confidence certain — sparse conditional constant propagation"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "3d95b4a26d7e25ed"
+            "deadwood/v1" : "3d95b4a26d7e25ed"
           },
           "properties" : {
             "confidence" : "certain"
@@ -722,7 +722,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/DeadBranch.swift",
+                  "uri" : "Fixtures/Findings/DeadBranch.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -736,7 +736,7 @@
             "text" : "function 'gatedFeature()' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "892f036d241ac303"
+            "deadwood/v1" : "892f036d241ac303"
           },
           "properties" : {
             "confidence" : "medium"
@@ -749,7 +749,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/DeadBranch.swift",
+                  "uri" : "Fixtures/Findings/DeadBranch.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -763,7 +763,7 @@
             "text" : "condition 'enabled' is provably false — the true branch never executes — confidence high — sparse conditional constant propagation"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "b2dd50e69617a240"
+            "deadwood/v1" : "b2dd50e69617a240"
           },
           "properties" : {
             "confidence" : "high"
@@ -776,7 +776,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/DeadBranch.swift",
+                  "uri" : "Fixtures/Findings/DeadBranch.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -790,7 +790,7 @@
             "text" : "function 'alwaysTaken()' is never referenced from any entry point — confidence medium — no reference found; 1 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "4e226273b769c730"
+            "deadwood/v1" : "4e226273b769c730"
           },
           "properties" : {
             "confidence" : "medium"
@@ -803,7 +803,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/DeadBranch.swift",
+                  "uri" : "Fixtures/Findings/DeadBranch.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -817,7 +817,7 @@
             "text" : "condition 'true' is provably true — the false branch never executes — confidence certain — sparse conditional constant propagation"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "cd2792c3fad0015e"
+            "deadwood/v1" : "cd2792c3fad0015e"
           },
           "properties" : {
             "confidence" : "certain"
@@ -830,7 +830,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -844,7 +844,7 @@
             "text" : "function 'foo()' is only used by dead code: functions — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "3866c8471d18f0c"
+            "deadwood/v1" : "3866c8471d18f0c"
           },
           "properties" : {
             "confidence" : "medium"
@@ -857,7 +857,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -871,7 +871,7 @@
             "text" : "function 'handleSuccess()' is only used by dead code: CallbackManager — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "464ad038340f49e0"
+            "deadwood/v1" : "464ad038340f49e0"
           },
           "properties" : {
             "confidence" : "medium"
@@ -884,7 +884,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -898,7 +898,7 @@
             "text" : "function 'processA()' is only used by dead code: processors — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "cb4d967a205b3695"
+            "deadwood/v1" : "cb4d967a205b3695"
           },
           "properties" : {
             "confidence" : "medium"
@@ -911,7 +911,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -925,7 +925,7 @@
             "text" : "function 'processB()' is only used by dead code: processors — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "4495cadeaf91d0db"
+            "deadwood/v1" : "4495cadeaf91d0db"
           },
           "properties" : {
             "confidence" : "medium"
@@ -938,7 +938,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -952,7 +952,7 @@
             "text" : "function 'bar()' is never referenced from any entry point — confidence high — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "e3e9a1868e11777"
+            "deadwood/v1" : "e3e9a1868e11777"
           },
           "properties" : {
             "confidence" : "high"
@@ -965,7 +965,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -979,7 +979,7 @@
             "text" : "function 'unusedHelper()' is never referenced from any entry point — confidence high — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "a6377996abeec08f"
+            "deadwood/v1" : "a6377996abeec08f"
           },
           "properties" : {
             "confidence" : "high"
@@ -992,7 +992,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1006,7 +1006,7 @@
             "text" : "property 'functions' is only used by dead code: executeAll() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "de2414216145b2d4"
+            "deadwood/v1" : "de2414216145b2d4"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1019,7 +1019,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1033,7 +1033,7 @@
             "text" : "property 'processors' is only used by dead code: executeAll() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "41a4d692fd8039fe"
+            "deadwood/v1" : "41a4d692fd8039fe"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1046,7 +1046,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1060,7 +1060,7 @@
             "text" : "class 'CallbackManager' is never referenced from any entry point — confidence medium — no reference found; 2 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "855679d194d5cc41"
+            "deadwood/v1" : "855679d194d5cc41"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1073,7 +1073,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1087,7 +1087,7 @@
             "text" : "function 'executeAll()' is never referenced from any entry point — confidence medium — no reference found; 5 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "834d7fd37f6f026f"
+            "deadwood/v1" : "834d7fd37f6f026f"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1100,7 +1100,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1114,7 +1114,7 @@
             "text" : "function 'transform(_:)' is only used by dead code: doubled — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "d8c2132ccb89ee5c"
+            "deadwood/v1" : "d8c2132ccb89ee5c"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1127,7 +1127,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1141,7 +1141,7 @@
             "text" : "function 'unusedTransform(_:)' is never referenced from any entry point — confidence high — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "cbb0335697c8dc88"
+            "deadwood/v1" : "cbb0335697c8dc88"
           },
           "properties" : {
             "confidence" : "high"
@@ -1154,7 +1154,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1168,7 +1168,7 @@
             "text" : "property 'numbers' is only used by dead code: doubled — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "b5404245bb89f93e"
+            "deadwood/v1" : "b5404245bb89f93e"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1181,7 +1181,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1195,7 +1195,7 @@
             "text" : "property 'doubled' is never referenced from any entry point — confidence medium — no reference found; 2 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "f1dd1fc948e8ef5c"
+            "deadwood/v1" : "f1dd1fc948e8ef5c"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1208,7 +1208,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1222,7 +1222,7 @@
             "text" : "function 'optionalHandler()' is only used by dead code: setupOptionalCallback() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "3fb05a1d465121ed"
+            "deadwood/v1" : "3fb05a1d465121ed"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1235,7 +1235,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1249,7 +1249,7 @@
             "text" : "property 'optionalCallback' is only used by dead code: setupOptionalCallback() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "6b01d68df1862f44"
+            "deadwood/v1" : "6b01d68df1862f44"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1262,7 +1262,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1276,7 +1276,7 @@
             "text" : "function 'setupOptionalCallback()' is never referenced from any entry point — confidence medium — no reference found; 2 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "2a1fcf398dc42911"
+            "deadwood/v1" : "2a1fcf398dc42911"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1289,7 +1289,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1303,7 +1303,7 @@
             "text" : "typealias 'Handler' is only used by dead code: handlerRef — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "bf9889239f592cff"
+            "deadwood/v1" : "bf9889239f592cff"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1316,7 +1316,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1330,7 +1330,7 @@
             "text" : "function 'aliasedHandler()' is only used by dead code: handlerRef — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "b68ca74a6d46de83"
+            "deadwood/v1" : "b68ca74a6d46de83"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1343,7 +1343,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1357,7 +1357,7 @@
             "text" : "property 'handlerRef' is never referenced from any entry point — confidence medium — no reference found; 2 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "db687142d69c4b03"
+            "deadwood/v1" : "db687142d69c4b03"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1370,7 +1370,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1384,7 +1384,7 @@
             "text" : "function 'neverCalled1()' is never referenced from any entry point — confidence high — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "511e93ff6603a80d"
+            "deadwood/v1" : "511e93ff6603a80d"
           },
           "properties" : {
             "confidence" : "high"
@@ -1397,7 +1397,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1411,7 +1411,7 @@
             "text" : "function 'neverCalled2()' is never referenced from any entry point — confidence high — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "fffbb8dd8b6a6e83"
+            "deadwood/v1" : "fffbb8dd8b6a6e83"
           },
           "properties" : {
             "confidence" : "high"
@@ -1424,7 +1424,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1438,7 +1438,7 @@
             "text" : "function 'neverCalled3()' is never referenced from any entry point — confidence high — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "685b45fdbb50677d"
+            "deadwood/v1" : "685b45fdbb50677d"
           },
           "properties" : {
             "confidence" : "high"
@@ -1451,7 +1451,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1465,7 +1465,7 @@
             "text" : "property 'unusedVariable' is never referenced from any entry point — confidence high — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "d085ca19ba5eb0e4"
+            "deadwood/v1" : "d085ca19ba5eb0e4"
           },
           "properties" : {
             "confidence" : "high"
@@ -1478,7 +1478,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1492,7 +1492,7 @@
             "text" : "property 'unusedConstant' is never referenced from any entry point — confidence high — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "48f92e2be09fcdbb"
+            "deadwood/v1" : "48f92e2be09fcdbb"
           },
           "properties" : {
             "confidence" : "high"
@@ -1505,7 +1505,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/IndirectReferences.swift",
+                  "uri" : "Fixtures/Findings/IndirectReferences.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1519,7 +1519,7 @@
             "text" : "class 'UnusedClass' is never referenced from any entry point — confidence high — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "7d680126ae417a91"
+            "deadwood/v1" : "7d680126ae417a91"
           },
           "properties" : {
             "confidence" : "high"
@@ -1532,7 +1532,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1546,7 +1546,7 @@
             "text" : "protocol 'Displayable' is only used by dead code: User, Product, showAll(_:) and 1 more — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "ef6ea8b30324255"
+            "deadwood/v1" : "ef6ea8b30324255"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1559,7 +1559,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1573,7 +1573,7 @@
             "text" : "protocol 'Identifiable' is only used by dead code: User, Product, getAllIds(_:) — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "e38b7521a3c098ec"
+            "deadwood/v1" : "e38b7521a3c098ec"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1586,7 +1586,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1600,7 +1600,7 @@
             "text" : "protocol 'Processable' is only used by dead code: Order — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "5ab5af83309c9c4"
+            "deadwood/v1" : "5ab5af83309c9c4"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1613,7 +1613,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1627,7 +1627,7 @@
             "text" : "struct 'User' is only used by dead code: runConformanceTests() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "80abc0408f7118d7"
+            "deadwood/v1" : "80abc0408f7118d7"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1640,7 +1640,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1654,7 +1654,7 @@
             "text" : "struct 'Product' is only used by dead code: runConformanceTests() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "1dcf2dec392d85ca"
+            "deadwood/v1" : "1dcf2dec392d85ca"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1667,7 +1667,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1681,7 +1681,7 @@
             "text" : "struct 'Order' is only used by dead code: runConformanceTests() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "57451e07128c7f51"
+            "deadwood/v1" : "57451e07128c7f51"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1694,7 +1694,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1708,7 +1708,7 @@
             "text" : "function 'showAll(_:)' is only used by dead code: runConformanceTests() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "9aca4b77bad71452"
+            "deadwood/v1" : "9aca4b77bad71452"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1721,7 +1721,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1735,7 +1735,7 @@
             "text" : "function 'getAllIds(_:)' is only used by dead code: runConformanceTests() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "ca36ceb985500b86"
+            "deadwood/v1" : "ca36ceb985500b86"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1748,7 +1748,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1762,7 +1762,7 @@
             "text" : "struct 'Config' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "88e81a77ff12544a"
+            "deadwood/v1" : "88e81a77ff12544a"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1775,7 +1775,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1789,7 +1789,7 @@
             "text" : "struct 'DebugInfo' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "1c1f299e5684085b"
+            "deadwood/v1" : "1c1f299e5684085b"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1802,7 +1802,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1816,7 +1816,7 @@
             "text" : "struct 'UnusedStruct' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "1654db93b6ec5422"
+            "deadwood/v1" : "1654db93b6ec5422"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1829,7 +1829,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1843,7 +1843,7 @@
             "text" : "class 'NonConformingClass' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "b9b463cc6b95b652"
+            "deadwood/v1" : "b9b463cc6b95b652"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1856,7 +1856,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1870,7 +1870,7 @@
             "text" : "protocol 'Defaultable' is only used by dead code: DefaultUser — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "b665f8fdcffbfbf9"
+            "deadwood/v1" : "b665f8fdcffbfbf9"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1883,7 +1883,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1897,7 +1897,7 @@
             "text" : "method 'optionalMethod()' is only used by dead code: optionalMethod() — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "fe45a03e3dbd82fd"
+            "deadwood/v1" : "fe45a03e3dbd82fd"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1910,7 +1910,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/ProtocolWitnesses.swift",
+                  "uri" : "Fixtures/Findings/ProtocolWitnesses.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1924,7 +1924,7 @@
             "text" : "struct 'DefaultUser' is never referenced from any entry point — confidence medium — no reference found; 5 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "327e4169666ab2ec"
+            "deadwood/v1" : "327e4169666ab2ec"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1937,7 +1937,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/StringLiteralDemotion.swift",
+                  "uri" : "Fixtures/Findings/StringLiteralDemotion.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1951,7 +1951,7 @@
             "text" : "class 'LegacyMigrator' is never referenced from any entry point — confidence low — no reference found; name appears in a string literal — possible dynamic reference"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "d82b952d1885067d"
+            "deadwood/v1" : "d82b952d1885067d"
           },
           "properties" : {
             "confidence" : "low"
@@ -1964,7 +1964,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/UnusedEnumCase.swift",
+                  "uri" : "Fixtures/Findings/UnusedEnumCase.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -1978,7 +1978,7 @@
             "text" : "function 'destination(_:)' is only used by dead code: routeSummary(_:) — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "562c21a0e1adfe14"
+            "deadwood/v1" : "562c21a0e1adfe14"
           },
           "properties" : {
             "confidence" : "medium"
@@ -1991,7 +1991,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/UnusedEnumCase.swift",
+                  "uri" : "Fixtures/Findings/UnusedEnumCase.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -2005,7 +2005,7 @@
             "text" : "function 'label(_:)' is only used by dead code: routeSummary(_:) — confidence medium — unreachable once its dead users go; delete them together"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "56dede71e8d2b48a"
+            "deadwood/v1" : "56dede71e8d2b48a"
           },
           "properties" : {
             "confidence" : "medium"
@@ -2018,7 +2018,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/UnusedEnumCase.swift",
+                  "uri" : "Fixtures/Findings/UnusedEnumCase.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -2032,7 +2032,7 @@
             "text" : "function 'routeSummary(_:)' is never referenced from any entry point — confidence medium — no reference found; 2 declaration(s) only it uses are dead with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "d5b6ac19e211d893"
+            "deadwood/v1" : "d5b6ac19e211d893"
           },
           "properties" : {
             "confidence" : "medium"
@@ -2045,7 +2045,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/UnusedPrivateFunction.swift",
+                  "uri" : "Fixtures/Findings/UnusedPrivateFunction.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -2059,7 +2059,7 @@
             "text" : "struct 'SyncService' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "7f2f109bb124ff04"
+            "deadwood/v1" : "7f2f109bb124ff04"
           },
           "properties" : {
             "confidence" : "medium"
@@ -2072,7 +2072,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/UnusedProperty.swift",
+                  "uri" : "Fixtures/Findings/UnusedProperty.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -2086,7 +2086,7 @@
             "text" : "class 'Session' is never referenced from any entry point — confidence medium — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "9af276a8296a98f"
+            "deadwood/v1" : "9af276a8296a98f"
           },
           "properties" : {
             "confidence" : "medium"
@@ -2099,7 +2099,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Findings\/UnusedType.swift",
+                  "uri" : "Fixtures/Findings/UnusedType.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -2113,7 +2113,7 @@
             "text" : "struct 'OrphanCache' is never referenced from any entry point — confidence high — no reference found"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "9eb35501b183c85f"
+            "deadwood/v1" : "9eb35501b183c85f"
           },
           "properties" : {
             "confidence" : "high"
@@ -2126,7 +2126,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Fixtures\/Production\/Helpers.swift",
+                  "uri" : "Fixtures/Production/Helpers.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -2140,7 +2140,7 @@
             "text" : "function 'deadHelper()' is never referenced from any entry point — confidence high — no reference found; also named in a comment, possibly commented-out code to delete with it"
           },
           "partialFingerprints" : {
-            "deadwood\/v1" : "8eb3193d4c5a5896"
+            "deadwood/v1" : "8eb3193d4c5a5896"
           },
           "properties" : {
             "confidence" : "high"
@@ -2153,7 +2153,7 @@
             {
               "physicalLocation" : {
                 "artifactLocation" : {
-                  "uri" : "Goldens\/Corpus\/Bad.swift",
+                  "uri" : "Goldens/Corpus/Bad.swift",
                   "uriBaseId" : "SRCROOT"
                 },
                 "region" : {
@@ -2166,20 +2166,18 @@
           "message" : {
             "text" : "file skipped: not valid UTF-8"
           },
-          "partialFingerprints" : {
-
-          },
-          "ruleId" : "deadwood\/degraded-file"
+          "partialFingerprints" : {},
+          "ruleId" : "deadwood/degraded-file"
         }
       ],
       "tool" : {
         "driver" : {
-          "informationUri" : "https:\/\/github.com\/g-cqd\/deadwood",
+          "informationUri" : "https://github.com/g-cqd/deadwood",
           "name" : "deadwood",
           "rules" : [
             {
               "help" : {
-                "text" : "No reference to this declaration is reachable from any detected entry point (@main, public API, @objc, IBOutlets\/IBActions, tests, SwiftUI roots, Codable synthesis). Unreachable code costs compile time, review attention, and misleads readers about what the system does. Delete it; if it is kept deliberately (upcoming feature, template), accept it with a directive so the decision is auditable."
+                "text" : "No reference to this declaration is reachable from any detected entry point (@main, public API, @objc, IBOutlets/IBActions, tests, SwiftUI roots, Codable synthesis). Unreachable code costs compile time, review attention, and misleads readers about what the system does. Delete it; if it is kept deliberately (upcoming feature, template), accept it with a directive so the decision is auditable."
               },
               "id" : "unused-function",
               "shortDescription" : {
@@ -2188,7 +2186,7 @@
             },
             {
               "help" : {
-                "text" : "No reference to this declaration is reachable from any detected entry point (@main, public API, @objc, IBOutlets\/IBActions, tests, SwiftUI roots, Codable synthesis). Unreachable code costs compile time, review attention, and misleads readers about what the system does. Delete it; if it is kept deliberately (upcoming feature, template), accept it with a directive so the decision is auditable."
+                "text" : "No reference to this declaration is reachable from any detected entry point (@main, public API, @objc, IBOutlets/IBActions, tests, SwiftUI roots, Codable synthesis). Unreachable code costs compile time, review attention, and misleads readers about what the system does. Delete it; if it is kept deliberately (upcoming feature, template), accept it with a directive so the decision is auditable."
               },
               "id" : "unused-type",
               "shortDescription" : {
@@ -2197,7 +2195,7 @@
             },
             {
               "help" : {
-                "text" : "No reference to this declaration is reachable from any detected entry point (@main, public API, @objc, IBOutlets\/IBActions, tests, SwiftUI roots, Codable synthesis). Unreachable code costs compile time, review attention, and misleads readers about what the system does. Delete it; if it is kept deliberately (upcoming feature, template), accept it with a directive so the decision is auditable."
+                "text" : "No reference to this declaration is reachable from any detected entry point (@main, public API, @objc, IBOutlets/IBActions, tests, SwiftUI roots, Codable synthesis). Unreachable code costs compile time, review attention, and misleads readers about what the system does. Delete it; if it is kept deliberately (upcoming feature, template), accept it with a directive so the decision is auditable."
               },
               "id" : "unused-property",
               "shortDescription" : {
@@ -2224,11 +2222,11 @@
             },
             {
               "help" : {
-                "text" : "The declaration is public\/open but nothing inside the analyzed corpus references it. For libraries this is normal surface; for applications it usually marks dead API. Opt-in because only you know which one this codebase is."
+                "text" : "The declaration is public/open but nothing inside the analyzed corpus references it. For libraries this is normal surface; for applications it usually marks dead API. Opt-in because only you know which one this codebase is."
               },
               "id" : "unused-public-api",
               "shortDescription" : {
-                "text" : "public\/open declaration unreferenced inside the analyzed corpus"
+                "text" : "public/open declaration unreferenced inside the analyzed corpus"
               }
             },
             {
@@ -2260,7 +2258,7 @@
             },
             {
               "help" : {
-                "text" : "Liveness analysis shows the assigned value is never read, and reaching definitions show a later store overwrites it on every path. The computation and the store are wasted work and usually mark a logic slip (wrong variable, leftover debugging). Opt-in because inout\/aliasing effects are approximated conservatively."
+                "text" : "Liveness analysis shows the assigned value is never read, and reaching definitions show a later store overwrites it on every path. The computation and the store are wasted work and usually mark a logic slip (wrong variable, leftover debugging). Opt-in because inout/aliasing effects are approximated conservatively."
               },
               "id" : "dead-store",
               "shortDescription" : {

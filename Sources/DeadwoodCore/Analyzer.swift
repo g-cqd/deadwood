@@ -1,3 +1,4 @@
+internal import AemiJSON
 internal import ControlFlow
 public import CorpusScan
 public import ProjectModel
@@ -74,11 +75,11 @@ public struct Analyzer: Sendable {
         let deadBranchesEnabled = configuration.isEnabled(.deadBranch)
         let deadStoresEnabled = configuration.isEnabled(.deadStore)
         // The entire configuration and rule settings participate in the key.
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = .sortedKeys
-        let configurationData = try? encoder.encode(configuration)
-        let cache = configurationData == nil ? nil : cache
-        let salt = "utf8=strict;config=" + (configurationData.map { String(decoding: $0, as: UTF8.self) } ?? "")
+        var encoder = AemiJSON.JSONEncoder()
+        encoder.options.keyOrder = .sorted
+        let configurationBytes = try? encoder.encodeToBytes(configuration)
+        let cache = configurationBytes == nil ? nil : cache
+        let salt = "utf8=strict;config=" + (configurationBytes.map { String(decoding: $0, as: UTF8.self) } ?? "")
 
         // Regions come from the project first (ADR-0024). The cache keeps only what the content says of a file's
         // region; the project's part changes without the file changing, so it is joined on every run.

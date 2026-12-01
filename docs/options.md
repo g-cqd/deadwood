@@ -6,7 +6,7 @@ Every option of every `deadwood` command, from its `--help`. CI checks that this
 ## Shared options
 
 The analyzers of the family (arcleak, deadwood, dolly, fcheck) share these groups, with the same names and meaning
-([the shared contract](https://github.com/g-cqd/analyzerkit/blob/main/docs/analyzer-contract.md)).
+([the shared contract](https://github.com/g-cqd/AnalyzerKit/blob/main/docs/analyzer-contract.md)).
 
 | Input | Default | What it does |
 | --- | --- | --- |

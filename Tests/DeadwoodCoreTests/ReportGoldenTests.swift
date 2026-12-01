@@ -98,7 +98,7 @@ import Testing
         let text = String(decoding: output, as: UTF8.self)
         let replaced = text.replacing(
             /("SRCROOT" : \{\s*"uri" : ")[^"]*(")/,
-            with: { "\($0.output.1)file:\\/\\/\\/SRCROOT\\/\($0.output.2)" }
+            with: { "\($0.output.1)file:///SRCROOT/\($0.output.2)" }
         )
         return Data(replaced.utf8)
     }

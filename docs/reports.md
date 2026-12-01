@@ -1,6 +1,6 @@
 # Command line and reports
 
-Shared options, exit codes and the report format are described in [how the analyzers behave](https://github.com/g-cqd/analyzerkit/blob/main/docs/analyzer-contract.md). This page lists what deadwood
+Shared options, exit codes and the report format are described in [how the analyzers behave](https://github.com/g-cqd/AnalyzerKit/blob/main/docs/analyzer-contract.md). This page lists what deadwood
 adds.
 
 ## Options
@@ -13,7 +13,7 @@ adds.
 | `--baseline FILE`, `--write-baseline FILE` | Drop accepted findings; record the current ones. |
 | `--relative-to DIR` | Print paths relative to `DIR`; it also anchors fingerprints. |
 | `--config FILE` | Read this configuration file. |
-| `--cache-path DIR`, `--no-cache` | Move or disable the [cache](https://github.com/g-cqd/analyzerkit/blob/main/docs/analyzer-contract.md#the-facts-cache). |
+| `--cache-path DIR`, `--no-cache` | Move or disable the [cache](https://github.com/g-cqd/AnalyzerKit/blob/main/docs/analyzer-contract.md#the-facts-cache). |
 | `--strict` | Warnings fail the gate too. |
 | `--production` | Report code only tests reach as `referenced-only-by-tests`. |
 | `--minimum-confidence LEVEL` | Report only `low`, `medium`, `high` or `certain` and above. Unscored findings are always reported. |
@@ -29,7 +29,7 @@ flag reports.
 
 ## The JSON report
 
-The shared keys are in [the contract](https://github.com/g-cqd/analyzerkit/blob/main/docs/analyzer-contract.md#the-json-report). deadwood adds:
+The shared keys are in [the contract](https://github.com/g-cqd/AnalyzerKit/blob/main/docs/analyzer-contract.md#the-json-report). deadwood adds:
 
 | Key | |
 | --- | --- |

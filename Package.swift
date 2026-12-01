@@ -40,7 +40,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/g-cqd/AnalyzerKit.git",
-            revision: "aee136848623449d931c378d15bd4c3e3f4ac161"
+            revision: "ee8877c32b6b4d0601f4b033c3f7c133228e179c"
         ),
     ],
     targets: [
@@ -68,6 +68,8 @@ let package = Package(
                 ),
                 .product(name: "AemiProtobuf", package: "AemiProtobuf"),
                 .product(name: "AemiProtobufCore", package: "AemiProtobuf"),
+
+                .product(name: "AemiJSON", package: "AemiJSON"),
             ],
             swiftSettings: strictSwiftSettings
         ),

@@ -26,7 +26,7 @@ deadwood rules                          # list the rules; `rules <id>` explains 
 ```
 
 Exit `0` means the gate passed and `1` means findings. `64`, `70`, `74` and `78` mean the run itself broke
-([exit codes](https://github.com/g-cqd/analyzerkit/blob/main/docs/analyzer-contract.md#exit-codes)).
+([exit codes](https://github.com/g-cqd/AnalyzerKit/blob/main/docs/analyzer-contract.md#exit-codes)).
 
 ## Getting good results
 
@@ -62,7 +62,7 @@ deadwood analyze Sources Tests --write-baseline .deadwood-baseline.json
 deadwood analyze Sources Tests --baseline .deadwood-baseline.json  # only new findings fail
 ```
 
-See [baselines](https://github.com/g-cqd/analyzerkit/blob/main/docs/analyzer-contract.md#baselines-and-fingerprints).
+See [baselines](https://github.com/g-cqd/AnalyzerKit/blob/main/docs/analyzer-contract.md#baselines-and-fingerprints).
 
 ## Accepting a finding
 
