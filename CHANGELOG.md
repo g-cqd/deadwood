@@ -3,6 +3,7 @@
 Release history for `deadwood`. Each release has a structured note in [`release-notes/`](release-notes/),
 which is also the body of its GitHub release.
 
+- [`v0.17.0`](release-notes/v0.17.0.md) (2026-12-01) — Compact `Int32` CSR graph & indices (-26% to -28% RSS), SIMD/AMX Gram matrix, `--exclude-regions`, `Package.swift` rooting, syntactic `unused-import` withholding, full `AemiJSON`, `AnalyzerKit` v0.8.0.
 - [`v0.16.7`](release-notes/v0.16.7.md) (2026-11-29) — `--only` and `--only-from` go through analyzerkit's shared report scope; the documentation gains recipes, an options reference checked against `--help`, and privacy notes for the options that start other software.
 - [`v0.16.6`](release-notes/v0.16.6.md) (2026-11-28) — Index-backed runs on an index with partial function bodies are several times faster, with the same findings; and the SwiftPM artifact bundle launches on every supported macOS.
 - [`v0.16.5`](release-notes/v0.16.5.md) (2026-11-26) — Updates transitive `swift-crypto` to 5.2.0 (resolving GHSA-c24m-vphm-p22w and GHSA-rch3-xxjq-365j), adds `swift-ci`-managed Dependabot updates with a 7-day release cooldown, enables Semgrep and CodeQL code scanning, and enforces the `Security · Advisories` gate in CI.
