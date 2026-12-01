@@ -317,15 +317,19 @@ import SymbolFacts
             ]
             var missing: [Int: [MissingUse]] = [:]
             let localBindings = LocalBindings()
+            let allReferences = result.references.references
             for (file, candidates) in candidatesByFile {
                 // The source of the file, read once, to see which names a declaration binds itself.
                 let lines =
                     (try? String(contentsOfFile: file, encoding: .utf8))
                     .map { $0.split(separator: "\n", omittingEmptySubsequences: false) } ?? []
-                let references = result.references.find(inFile: file).sorted { $0.location.line < $1.location.line }
-                guard !references.isEmpty else { continue }
+                let refIndices = result.references.indices(inFile: file).sorted {
+                    allReferences[Int($0)].location.line < allReferences[Int($1)].location.line
+                }
+                guard !refIndices.isEmpty else { continue }
                 var owned = DependencyExtractor.referenceOwners(
-                    refs: references,
+                    refIndices: refIndices,
+                    allReferences: allReferences,
                     candidates: candidates,
                     declarations: declarations,
                     context: context
@@ -340,23 +344,23 @@ import SymbolFacts
                         && !context.isLocalDeclaration(declaration)
                 }
                 if !initializers.isEmpty {
-                    for (owner, referenceIndices) in owned where !bodyKinds.contains(declarations[Int(owner)].kind) {
-                        var stays: [Int] = []
-                        for referenceIndex in referenceIndices {
-                            let line = references[referenceIndex].location.line
+                    for (owner, referencePositions) in owned where !bodyKinds.contains(declarations[Int(owner)].kind) {
+                        var stays: [Int32] = []
+                        for pos in referencePositions {
+                            let line = allReferences[Int(refIndices[Int(pos)])].location.line
                             if let initializer = initializers.first(where: {
                                 declarations[Int($0)].range.start.line <= line
                                     && line <= declarations[Int($0)].range.end.line
                             }) {
-                                owned[initializer, default: []].append(referenceIndex)
+                                owned[initializer, default: []].append(pos)
                             } else {
-                                stays.append(referenceIndex)
+                                stays.append(pos)
                             }
                         }
                         owned[owner] = stays
                     }
                 }
-                for (owner, referenceIndices) in owned {
+                for (owner, referencePositions) in owned {
                     guard let usr = mapping[Int(owner)] else { continue }
                     let declaration = declarations[Int(owner)]
                     guard bodyKinds.contains(declaration.kind) else { continue }
@@ -371,7 +375,7 @@ import SymbolFacts
                                 && $0.location.line <= declaration.range.end.line
                         }.map(\.name)
                     )
-                    let named = referenceIndices.map { references[$0] }.filter {
+                    let named = referencePositions.map { allReferences[Int(refIndices[Int($0)])] }.filter {
                         // A local shadows a bare name, not a member (`self.provider` is not the parameter `provider`).
                         $0.context != .write && $0.location.line >= first && declaredNames.contains($0.identifier)
                             && ($0.context == .memberAccessMember || !boundHere.contains($0.identifier))
@@ -548,10 +552,14 @@ import SymbolFacts
                 return NameRoots()
             }
             var roots = NameRoots()
+            let allReferences = result.references.references
             for (file, unmapped) in unmappedByFile {
-                let references = result.references.find(inFile: file).sorted { $0.location.line < $1.location.line }
+                let refIndices = result.references.indices(inFile: file).sorted {
+                    allReferences[Int($0)].location.line < allReferences[Int($1)].location.line
+                }
                 let owned = DependencyExtractor.referenceOwners(
-                    refs: references,
+                    refIndices: refIndices,
+                    allReferences: allReferences,
                     candidates: candidatesByFile[file] ?? [],
                     declarations: declarations,
                     context: context
@@ -569,8 +577,8 @@ import SymbolFacts
                                 && $0.location.line <= declaration.range.end.line
                         }.map(\.name)
                     )
-                    for referenceIndex in owned[owner] ?? [] {
-                        let reference = references[referenceIndex]
+                    for pos in owned[owner] ?? [] {
+                        let reference = allReferences[Int(refIndices[Int(pos)])]
                         guard reference.context != .write else { continue }
                         let isBare = reference.context != .memberAccessMember && !reference.isQualified
                         if isBare, boundHere.contains(reference.identifier) { continue }

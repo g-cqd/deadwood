@@ -55,4 +55,9 @@ struct ReferenceIndex: Sendable {
         guard let indices = indicesByFile[file] else { return [] }
         return indices.map { references[Int($0)] }
     }
+
+    /// Reference indices into `references` for `file` without copying `Reference` structs.
+    func indices(inFile file: String) -> [Int32] {
+        indicesByFile[file] ?? []
+    }
 }

@@ -103,24 +103,24 @@ struct DependencyExtractor: Sendable {
         }
         let declByName = declByNameMutable
 
-        // Per-file references sorted by line, built once: each declaration
-        // binary-searches its line range instead of filtering the whole
-        // file's reference list — O((D+R) log R) per file, not O(D·R).
-        // With levels, each file holding regions also gets the level of
-        // every sorted reference, aligned by index.
-        var sortedRefsMutable: [String: [Reference]] = [:]
+        // Per-file reference indices sorted by line (pointing into `allReferences` — zero `Reference` struct copies).
+        // With levels, each file holding regions also gets the level of every sorted reference, aligned by index.
+        let allReferences = result.references.references
+        var sortedRefIndicesMutable: [String: [Int32]] = [:]
         var refLevelsMutable: [String: [UInt8]] = [:]
-        sortedRefsMutable.reserveCapacity(result.references.filesWithReferences.count)
+        sortedRefIndicesMutable.reserveCapacity(result.references.filesWithReferences.count)
         for file in result.references.filesWithReferences {
-            let sorted = result.references.find(inFile: file).sorted { $0.location.line < $1.location.line }
-            sortedRefsMutable[file] = sorted
+            let sorted = result.references.indices(inFile: file).sorted {
+                allReferences[Int($0)].location.line < allReferences[Int($1)].location.line
+            }
+            sortedRefIndicesMutable[file] = sorted
             if recordingRegionLevels, context.hasCodeRegions(inFile: file) {
                 refLevelsMutable[file] = sorted.map {
-                    UInt8(context.regionLevel(ofLine: $0.location.line, inFile: file).rawValue)
+                    UInt8(context.regionLevel(ofLine: allReferences[Int($0)].location.line, inFile: file).rawValue)
                 }
             }
         }
-        let sortedRefsByFile = sortedRefsMutable
+        let sortedRefIndicesByFile = sortedRefIndicesMutable
         let refLevelsByFile = refLevelsMutable
 
         let maxConcurrency = ProcessInfo.processInfo.activeProcessorCount
@@ -134,17 +134,18 @@ struct DependencyExtractor: Sendable {
         }
         let declarationsByFile = declarationsByFileMutable
         let ownership = await ParallelProcessor.map(
-            Array(sortedRefsByFile.keys),
+            Array(sortedRefIndicesByFile.keys),
             maxConcurrency: maxConcurrency
         ) { file in
             Self.referenceOwners(
-                refs: sortedRefsByFile[file] ?? [],
+                refIndices: sortedRefIndicesByFile[file] ?? [],
+                allReferences: allReferences,
                 candidates: declarationsByFile[file] ?? [],
                 declarations: allDeclarations,
                 context: context
             )
         }
-        var ownedRefsMutable: [Int32: [Int]] = [:]
+        var ownedRefsMutable: [Int32: [Int32]] = [:]
         for fileOwnership in ownership {
             ownedRefsMutable.merge(fileOwnership) { first, _ in first }
         }
@@ -156,8 +157,9 @@ struct DependencyExtractor: Sendable {
         ) { entry -> (source: Int32, targets: [Int32], levels: [UInt8])? in
             let leveled = self.referenceTargets(
                 of: entry.element,
-                ownedRefIndices: ownedRefs[Int32(entry.offset)] ?? [],
-                sortedRefsByFile: sortedRefsByFile,
+                ownedRefPositions: ownedRefs[Int32(entry.offset)] ?? [],
+                sortedRefIndicesByFile: sortedRefIndicesByFile,
+                allReferences: allReferences,
                 refLevelsByFile: recordingRegionLevels ? refLevelsByFile : nil,
                 declByName: declByName,
                 declarations: allDeclarations,
@@ -197,8 +199,9 @@ struct DependencyExtractor: Sendable {
     ///   references and *t* distinct targets.
     private func referenceTargets(
         of declaration: Declaration,
-        ownedRefIndices: [Int],
-        sortedRefsByFile: [String: [Reference]],
+        ownedRefPositions: [Int32],
+        sortedRefIndicesByFile: [String: [Int32]],
+        allReferences: [Reference],
         refLevelsByFile: [String: [UInt8]]?,
         declByName: [String: [Int32]],
         declarations: [Declaration],
@@ -214,11 +217,11 @@ struct DependencyExtractor: Sendable {
         }
 
         let file = declaration.location.file
-        let fileRefs = sortedRefsByFile[file] ?? []
+        let fileRefIndices = sortedRefIndicesByFile[file] ?? []
         let fileLevels = refLevelsByFile?[file]
-        for index in ownedRefIndices {
-            let reference = fileRefs[index]
-            let level = fileLevels?[index] ?? 0
+        for pos in ownedRefPositions {
+            let reference = allReferences[Int(fileRefIndices[Int(pos)])]
+            let level = fileLevels?[Int(pos)] ?? 0
             if let matches = declByName[reference.identifier] {
                 add(
                     Self.callableMatches(matches, labels: reference.callLabels, declarations: declarations),
@@ -305,11 +308,12 @@ struct DependencyExtractor: Sendable {
     /// - Complexity: O(*d* log *d* + *r*) for *d* declarations and *r*
     ///   references in the file.
     static func referenceOwners(
-        refs: [Reference],
+        refIndices: [Int32],
+        allReferences: [Reference],
         candidates: [Int32],
         declarations: [Declaration],
         context: CorpusContext
-    ) -> [Int32: [Int]] {
+    ) -> [Int32: [Int32]] {
         let transparentKinds: Set<DeclarationKind> = [.parameter, .import, .initializer, .deinitializer, .subscript]
         let owners = candidates.filter { index in
             let declaration = declarations[Int(index)]
@@ -325,11 +329,11 @@ struct DependencyExtractor: Sendable {
             return left.location.column < right.location.column
         }
 
-        var owned: [Int32: [Int]] = [:]
+        var owned: [Int32: [Int32]] = [:]
         var stack: [Int32] = []
         var next = 0
-        for (refIndex, reference) in refs.enumerated() {
-            let line = reference.location.line
+        for (pos, refIndex) in refIndices.enumerated() {
+            let line = allReferences[Int(refIndex)].location.line
             while next < owners.count, declarations[Int(owners[next])].location.line <= line {
                 stack.append(owners[next])
                 next += 1
@@ -338,7 +342,7 @@ struct DependencyExtractor: Sendable {
                 stack.removeLast()
             }
             if let owner = stack.last {
-                owned[owner, default: []].append(refIndex)
+                owned[owner, default: []].append(Int32(pos))
             }
         }
         return owned

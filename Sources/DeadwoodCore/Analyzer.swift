@@ -84,90 +84,122 @@ public struct Analyzer: Sendable {
         // Regions come from the project first (ADR-0024). The cache keeps only what the content says of a file's
         // region; the project's part changes without the file changing, so it is joined on every run.
         let classification = ProjectLayout.discover(paths: files).map(ProjectClassification.load) ?? .conventionsOnly
-        let scan: CorpusScan<ExtractedArtifacts>
+        // Stream the scan results directly into the aggregated corpus inside a nested scope so `CorpusScan` (which
+        // holds every file's per-file `declarations`, `references`, and `scopes` arrays) is released before
+        // `CorpusContext` and the reachability graph allocate.
+        let scanned: ContinuousClock.Instant
+        let analyzedPaths: [String]
+        let fileRegions: [String: CodeRegion]
+        let result: AnalysisResult
+        let deadBranches: [UnusedCode]
+        let perFileDegraded: [AnalysisReport.DegradedFile]
+        let tables: [String: SuppressionTable]
         do {
-            scan = try await CorpusScanner.scan(
-                paths: files,
-                cache: cache,
-                identity: CacheIdentity.current(tool: ToolInfo.name, version: ToolInfo.version),
-                salt: salt,
-                width: ParallelMode.safe.concurrencyConfiguration.maxConcurrentFiles
-            ) { path, bytes in
-                Self.extract(
-                    bytes: bytes,
-                    path: path,
-                    deadBranchesEnabled: deadBranchesEnabled,
-                    deadStoresEnabled: deadStoresEnabled
-                )
+            let scan: CorpusScan<ExtractedArtifacts>
+            do {
+                scan = try await CorpusScanner.scan(
+                    paths: files,
+                    cache: cache,
+                    identity: CacheIdentity.current(tool: ToolInfo.name, version: ToolInfo.version),
+                    salt: salt,
+                    width: ParallelMode.safe.concurrencyConfiguration.maxConcurrentFiles
+                ) { path, bytes in
+                    Self.extract(
+                        bytes: bytes,
+                        path: path,
+                        deadBranchesEnabled: deadBranchesEnabled,
+                        deadStoresEnabled: deadStoresEnabled
+                    )
+                }
+            } catch {
+                // Abort, never truncate: deadwood decides "unused" by finding no reference anywhere, so a partial
+                // corpus turns live declarations into false positives. The scanner does not touch the cache when
+                // cancelled.
+                report.wasCancelled = true
+                return report
             }
-        } catch {
-            // Abort, never truncate: deadwood decides "unused" by finding no reference anywhere, so a partial corpus
-            // turns live declarations into false positives. The scanner does not touch the cache when cancelled.
-            report.wasCancelled = true
-            return report
-        }
-        report.cacheLoadFailure = scan.cacheLoadFailure
-        let scanned = ContinuousClock.now
+            report.cacheLoadFailure = scan.cacheLoadFailure
+            scanned = ContinuousClock.now
 
-        var perFile: [FileArtifacts] = []
-        var fileRegions: [String: CodeRegion] = [:]
-        var cacheHits = 0
-        for file in scan.files {
-            if let failure = file.failure {
-                report.degradedFiles.append(
-                    .init(path: file.path, detail: "read failed or exceeds size cap: \(failure)")
-                )
-                continue
+            // Cancellation may have landed inside extraction: SCCP, liveness and frontier expansion break out of their
+            // fixpoint loops, so their outputs are truncated, not merely late. The scanner throws then, and does not
+            // persist; this catches a cancellation that lands after it.
+            if Task.isCancelled {
+                report.findings = []
+                report.outOfScope = []
+                report.suppressed = []
+                report.wasCancelled = true
+                return report
             }
-            guard let extracted = file.facts else { continue }
-            guard let cached = extracted.artifacts else {
-                report.degradedFiles.append(.init(path: file.path, detail: extracted.skipped ?? "not analysed"))
-                continue
+
+            var paths: [String] = []
+            var regionsByFile: [String: CodeRegion] = [:]
+            var aggregatedDeadBranches: [UnusedCode] = []
+            var aggregatedDegraded: [AnalysisReport.DegradedFile] = []
+            var suppressionTables: [String: SuppressionTable] = [:]
+            var totalDeclarations = 0
+            var totalReferences = 0
+            for file in scan.files {
+                guard file.failure == nil, let cached = file.facts?.artifacts else { continue }
+                totalDeclarations += cached.facts.declarations.count
+                totalReferences += cached.facts.references.count
             }
-            var artifacts = FileArtifacts(path: file.path, cached: cached)
-            let region = classification.classify(
-                file.path,
-                content: CodeRegion(rawValue: artifacts.facts.contentRegion)
+            var builder = AnalysisResultBuilder(
+                declarationCapacity: totalDeclarations,
+                referenceCapacity: totalReferences,
+                fileCount: scan.files.count
             )
-            .region
-            fileRegions[file.path] = region
-            artifacts.facts.isGenerated = region.contains(.generated)
-            artifacts.facts.isTestCode = region.contains(.test)
-            perFile.append(artifacts)
-            if file.cacheHit { cacheHits += 1 }
-        }
-        if cache != nil {
-            report.cacheHits = cacheHits
-            report.cacheMisses = perFile.count - cacheHits
-        }
-        report.classificationIssues = classification.issues(for: files)
-        let analyzedPaths = perFile.map(\.path)
+            paths.reserveCapacity(scan.files.count)
+            regionsByFile.reserveCapacity(scan.files.count)
+            suppressionTables.reserveCapacity(scan.files.count)
 
-        // Cancellation may have landed inside extraction: SCCP, liveness and frontier expansion break out of their
-        // fixpoint loops, so their outputs are truncated, not merely late. The scanner throws then, and does not
-        // persist; this catches a cancellation that lands after it.
-        if Task.isCancelled {
-            report.findings = []
-            report.outOfScope = []
-            report.suppressed = []
-            report.wasCancelled = true
-            return report
+            var cacheHits = 0
+            for file in scan.files {
+                if let failure = file.failure {
+                    report.degradedFiles.append(
+                        .init(path: file.path, detail: "read failed or exceeds size cap: \(failure)")
+                    )
+                    continue
+                }
+                guard let extracted = file.facts else { continue }
+                guard let cached = extracted.artifacts else {
+                    report.degradedFiles.append(.init(path: file.path, detail: extracted.skipped ?? "not analysed"))
+                    continue
+                }
+                let facts = cached.facts
+                let region = classification.classify(
+                    file.path,
+                    content: CodeRegion(rawValue: facts.contentRegion)
+                ).region
+                paths.append(file.path)
+                regionsByFile[file.path] = region
+                if file.cacheHit { cacheHits += 1 }
+                aggregatedDeadBranches.append(contentsOf: cached.deadBranches)
+                for detail in cached.degraded {
+                    aggregatedDegraded.append(
+                        AnalysisReport.DegradedFile(path: file.path, detail: detail, skipped: false)
+                    )
+                }
+                suppressionTables[file.path] = SuppressionTable(directives: cached.directives)
+                builder.append(
+                    facts,
+                    isGenerated: region.contains(.generated),
+                    isTestCode: region.contains(.test)
+                )
+            }
+            if cache != nil {
+                report.cacheHits = cacheHits
+                report.cacheMisses = paths.count - cacheHits
+            }
+            report.classificationIssues = classification.issues(for: files)
+            analyzedPaths = paths
+            fileRegions = regionsByFile
+            deadBranches = aggregatedDeadBranches
+            perFileDegraded = aggregatedDegraded
+            tables = suppressionTables
+            result = builder.build(files: paths)
         }
-
-        // Aggregate the corpus and run detection. Release the per-file `declarations`/`references` buffers as soon as
-        // `result` holds the indexed corpus, keeping only the lightweight post-reachability artifacts (dead branches,
-        // degraded notes, suppression directives) to minimize peak RSS during graph construction.
         let engineConfig = engineConfiguration(mode: .reachability)
-        let result = StaticAnalyzer.aggregate(perFile.map(\.facts), files: analyzedPaths)
-        let deadBranches = perFile.flatMap(\.deadBranches)
-        let perFileDegraded = perFile.flatMap { artifacts in
-            artifacts.degraded.map { AnalysisReport.DegradedFile(path: artifacts.path, detail: $0, skipped: false) }
-        }
-        let tables = Dictionary(
-            perFile.map { ($0.path, SuppressionTable(directives: $0.directives)) },
-            uniquingKeysWith: { first, _ in first }
-        )
-        perFile.removeAll(keepingCapacity: false)
         let entryPoints = Self.systemEntryPoints(in: projectFiles)
         report.notes.append(contentsOf: entryPoints.notes)
         let context = CorpusContext(result: result, systemEntryPoints: entryPoints.typeNames)

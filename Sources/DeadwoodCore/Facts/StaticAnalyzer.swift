@@ -104,47 +104,63 @@ struct StaticAnalyzer: Sendable {
 
     /// Merge per-file facts into one corpus-wide result.
     static func aggregate(_ results: [FileAnalysisResult], files: [String]) -> AnalysisResult {
-        var declarationIndex = DeclarationIndex()
-        var referenceIndex = ReferenceIndex()
-        declarationIndex.reserveCapacity(results.reduce(0) { $0 + $1.declarations.count })
-        referenceIndex.reserveCapacity(
-            results.reduce(0) { $0 + $1.references.count },
+        var builder = AnalysisResultBuilder(
+            declarationCapacity: results.reduce(0) { $0 + $1.declarations.count },
+            referenceCapacity: results.reduce(0) { $0 + $1.references.count },
             fileCount: results.count
         )
-        var scopeTree = ScopeTree()
-        var stringOccurrences: [String: [SourceLocation]] = [:]
-        var commentTokens: Set<String> = []
-        var generatedFiles: Set<String> = []
-        var testFiles: Set<String> = []
-        var regionSpansByFile: [String: [CodeRegionSpan]] = [:]
-
         for result in results {
-            for declaration in result.declarations {
-                declarationIndex.add(declaration)
-            }
-            for reference in result.references {
-                referenceIndex.add(reference)
-            }
-            for scope in result.scopes {
-                scopeTree.add(scope)
-            }
-            commentTokens.formUnion(result.commentTokens)
-            if result.isTestCode { testFiles.insert(result.file) }
-            if result.isGenerated {
-                generatedFiles.insert(result.file)
-            } else {
-                for occurrence in result.stringLiteralTokens {
-                    stringOccurrences[occurrence.token, default: []].append(
-                        SourceLocation(file: result.file, line: occurrence.line, column: 1)
-                    )
-                }
-            }
-            if !result.regionSpans.isEmpty {
-                regionSpansByFile[result.file] = result.regionSpans
+            builder.append(result, isGenerated: result.isGenerated, isTestCode: result.isTestCode)
+        }
+        return builder.build(files: files)
+    }
+}
+
+/// Incremental builder for ``AnalysisResult`` so streaming callers can fold per-file facts without copying them into
+/// an intermediate `[FileAnalysisResult]` array.
+struct AnalysisResultBuilder {
+    private var declarationIndex = DeclarationIndex()
+    private var referenceIndex = ReferenceIndex()
+    private var scopeTree = ScopeTree()
+    private var stringOccurrences: [String: [SourceLocation]] = [:]
+    private var commentTokens: Set<String> = []
+    private var generatedFiles: Set<String> = []
+    private var testFiles: Set<String> = []
+    private var regionSpansByFile: [String: [CodeRegionSpan]] = [:]
+
+    init(declarationCapacity: Int, referenceCapacity: Int, fileCount: Int) {
+        declarationIndex.reserveCapacity(declarationCapacity)
+        referenceIndex.reserveCapacity(referenceCapacity, fileCount: fileCount)
+    }
+
+    mutating func append(_ facts: FileAnalysisResult, isGenerated: Bool, isTestCode: Bool) {
+        for declaration in facts.declarations {
+            declarationIndex.add(declaration)
+        }
+        for reference in facts.references {
+            referenceIndex.add(reference)
+        }
+        for scope in facts.scopes {
+            scopeTree.add(scope)
+        }
+        commentTokens.formUnion(facts.commentTokens)
+        if isTestCode { testFiles.insert(facts.file) }
+        if isGenerated {
+            generatedFiles.insert(facts.file)
+        } else {
+            for occurrence in facts.stringLiteralTokens {
+                stringOccurrences[occurrence.token, default: []].append(
+                    SourceLocation(file: facts.file, line: occurrence.line, column: 1)
+                )
             }
         }
+        if !facts.regionSpans.isEmpty {
+            regionSpansByFile[facts.file] = facts.regionSpans
+        }
+    }
 
-        return AnalysisResult(
+    func build(files: [String]) -> AnalysisResult {
+        AnalysisResult(
             files: files,
             declarations: declarationIndex,
             references: referenceIndex,
