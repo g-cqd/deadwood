@@ -13,7 +13,7 @@ carry the same list as a CycloneDX SBOM (`*.sbom.cdx.json`).
 | `aemijson` | — | `187719d39037` | yes | MIT | <https://github.com/g-cqd/AemiJSON.git> |
 | `aemiprotobuf` | — | `05d5ec231ced` | yes | MIT | <https://github.com/g-cqd/AemiProtobuf.git> |
 | `aemiregex` | — | `04f1a2c2bbf7` | yes | MIT | <https://github.com/g-cqd/AemiRegex.git> |
-| `analyzerkit` | — | `87ebb49b88fb` | yes | MIT | <https://github.com/g-cqd/AnalyzerKit.git> |
+| `analyzerkit` | — | `c442c0fa31e1` | yes | MIT | <https://github.com/g-cqd/AnalyzerKit.git> |
 | `indexstore-db` | — | `0390867818c2` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/swiftlang/indexstore-db.git> |
 | `swift-argument-parser` | 1.8.2 | `6a52f3251125` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-argument-parser.git> |
 | `swift-asn1` | 1.7.4 | `917b472dbe53` | no | Apache-2.0 | <https://github.com/apple/swift-asn1.git> |

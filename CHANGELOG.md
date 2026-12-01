@@ -3,6 +3,7 @@
 Release history for `deadwood`. Each release has a structured note in [`release-notes/`](release-notes/),
 which is also the body of its GitHub release.
 
+- [`v0.17.3`](release-notes/v0.17.3.md) (2026-12-01) — Refreshes `THIRD_PARTY_LICENSES.md` and pins `AnalyzerKit` `v0.8.3`.
 - [`v0.17.2`](release-notes/v0.17.2.md) (2026-12-01) — Rebuild on `AnalyzerKit` `v0.8.2` (`87ebb49`) and Wave A–C Aemi ring.
 - [`v0.17.1`](release-notes/v0.17.1.md) (2026-12-01) — Reduce peak RSS via reference-index buckets and scoped scan release; repin `AnalyzerKit` v0.8.1 + Aemi ring.
 - [`v0.17.0`](release-notes/v0.17.0.md) (2026-12-01) — Compact `Int32` CSR graph & indices (-26% to -28% RSS), SIMD/AMX Gram matrix, `--exclude-regions`, `Package.swift` rooting, syntactic `unused-import` withholding, full `AemiJSON`, `AnalyzerKit` v0.8.0.
