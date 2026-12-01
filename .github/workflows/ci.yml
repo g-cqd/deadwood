@@ -37,7 +37,6 @@ jobs:
     uses: g-cqd/swift-ci/.github/workflows/publish.yml@dd7a22d4eb7dd8037e6737b7ca2d7c9fc5f1d3a4 # swift-ci dd7a22d
     permissions:
       contents: write
-    secrets: inherit
 
   attest:
     name: Attest · Build Provenance
