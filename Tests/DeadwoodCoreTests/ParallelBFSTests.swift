@@ -182,4 +182,45 @@ struct ParallelBFSTests {
         }
         return DenseGraph(nodeCount: length, edges: edges, roots: [0])
     }
+
+    /// Direction-optimizing BFS (Beamer, Asanovic & Patterson 2012) must reach exactly what a plain BFS does on any
+    /// graph, in whichever direction each level runs: random graphs, sparse to dense, with several roots, cycles,
+    /// unreachable parts and nodes with one predecessor (where a bottom-up step that skips a predecessor shows),
+    /// under configurations that keep it top-down, switch it at once, and switch back and forth.
+    @Test("Random graphs reach what plain BFS reaches, in every switching regime")
+    func randomGraphsMatchPlainBFS() async {
+        var state: UInt64 = 0xB1F5
+        func next(_ bound: Int) -> Int {
+            state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+            return Int((state >> 33) % UInt64(bound))
+        }
+        let regimes = [
+            ParallelBFS.Configuration(alpha: 100, beta: 1, minParallelSize: 1, maxConcurrency: 4),
+            ParallelBFS.Configuration(alpha: 1, beta: 100, minParallelSize: 1, maxConcurrency: 4),
+            ParallelBFS.Configuration(alpha: 2, beta: 2, minParallelSize: 1, maxConcurrency: 4),
+            ParallelBFS.Configuration(minParallelSize: 1, maxConcurrency: 4),
+        ]
+        var mismatches = 0
+        for trial in 0..<120 {
+            let nodes = 20 + next(400)
+            let degree = 1 + next(6)
+            var edges: [(from: Int32, to: Int32)] = []
+            for from in 0..<nodes where next(10) < 8 {
+                for _ in 0..<next(degree + 1) {
+                    edges.append((from: Int32(from), to: Int32(next(nodes))))
+                }
+            }
+            let roots = Set((0..<(1 + next(3))).map { _ in Int32(next(nodes)) })
+            let graph = DenseGraph(nodeCount: nodes, edges: edges, roots: roots)
+            let expected = graph.computeReachableSequential()
+            for (index, regime) in regimes.enumerated() {
+                let found = await ParallelBFS.computeReachable(graph: graph, configuration: regime)
+                if found != expected {
+                    mismatches += 1
+                    Issue.record("trial \(trial), regime \(index): \(found.count) reached, \(expected.count) expected")
+                }
+            }
+        }
+        #expect(mismatches == 0)
+    }
 }
