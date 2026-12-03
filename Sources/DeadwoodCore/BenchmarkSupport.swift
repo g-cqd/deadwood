@@ -3,6 +3,7 @@
 //  benchmark harness can time individual pipeline stages (extraction, graph
 //  build + BFS, dead branches) without duplicating pipeline internals.
 
+public import CorpusScan
 import SwiftParser
 import SwiftSyntax
 
@@ -14,6 +15,29 @@ import SwiftSyntax
 public struct BenchmarkFacts: Sendable {
     let result: AnalysisResult
     let context: CorpusContext
+}
+
+/// A generated graph for the reachability benchmarks, built once in setup.
+@_spi(Benchmarks)
+public struct BenchmarkGraph: Sendable {
+    let graph: DenseGraph
+
+    /// `nodes` nodes, each referencing `degree` others at random (seeded), and `roots` roots: a large connected
+    /// component with a long frontier, where direction-optimizing BFS (Beamer, Asanović & Patterson 2012) switches to
+    /// bottom-up.
+    public init(nodes: Int, degree: Int, roots: Int, seed: UInt64) {
+        var state = seed
+        func next() -> Int32 {
+            state = state &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
+            return Int32(truncatingIfNeeded: (state >> 33) % UInt64(nodes))
+        }
+        var edges: [(from: Int32, to: Int32)] = []
+        edges.reserveCapacity(nodes * degree)
+        for u in 0..<nodes {
+            for _ in 0..<degree { edges.append((Int32(u), next())) }
+        }
+        graph = DenseGraph(nodeCount: nodes, edges: edges, roots: Set((0..<roots).map { _ in next() }))
+    }
 }
 
 // MARK: - BenchmarkStages
@@ -42,6 +66,18 @@ public enum BenchmarkStages {
         }
         let result = StaticAnalyzer.aggregate(perFile, files: sources.map(\.path))
         return BenchmarkFacts(result: result, context: CorpusContext(result: result))
+    }
+
+    /// The facts cache at `root` for the run over `workspace`, for the warm benchmark.
+    public static func cache(root: String, workspace: String) -> CacheLocation {
+        CacheLocation(root: root, workspace: workspace)
+    }
+
+    /// Reachability alone: direction-optimizing parallel BFS, or the sequential BFS it replaces.
+    public static func reachable(_ graph: BenchmarkGraph, parallel: Bool) async -> Int {
+        parallel
+            ? await ParallelBFS.computeReachable(graph: graph.graph).count
+            : graph.graph.computeReachableSequential().count
     }
 
     /// Graph stage: root detection + dependency edges + reachability BFS.

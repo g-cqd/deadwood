@@ -8,7 +8,7 @@ let package = Package(
     name: "benchmarks",
     platforms: [.macOS(.v15)],
     dependencies: [
-        .package(url: "https://github.com/g-cqd/deadwood.git", branch: "main"),
+        .package(path: ".."),
         .package(url: "https://github.com/ordo-one/package-benchmark", from: "1.38.0"),
     ],
     targets: [

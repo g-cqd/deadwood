@@ -125,8 +125,11 @@ let benchmarks: @Sendable () -> Void = {
     // Warm facts cache: one cold run primes it; every measured iteration
     // reuses all 200 per-file artifacts (and re-persists the cache, as a
     // real warm run would).
-    let cacheURL = FileManager.default.temporaryDirectory
-        .appending(path: "deadwood-benchmark-cache/facts.json")
+    let cacheURL = FileManager.default.temporaryDirectory.appending(path: "deadwood-benchmark-cache")
+    let cache = BenchmarkStages.cache(
+        root: cacheURL.path,
+        workspace: URL(filePath: paths[0]).deletingLastPathComponent().path
+    )
 
     Benchmark(
         "analyze end-to-end warm cache 200 files",
@@ -136,12 +139,12 @@ let benchmarks: @Sendable () -> Void = {
             maxIterations: 20,
             setup: {
                 try? FileManager.default.removeItem(at: cacheURL)
-                _ = await Analyzer().analyze(files: paths, cacheURL: cacheURL)
+                _ = await Analyzer().analyze(files: paths, cache: cache)
             }
         )
     ) { benchmark in
         for _ in benchmark.scaledIterations {
-            blackHole(await Analyzer().analyze(files: paths, cacheURL: cacheURL))
+            blackHole(await Analyzer().analyze(files: paths, cache: cache))
         }
     }
 
@@ -160,6 +163,18 @@ let benchmarks: @Sendable () -> Void = {
     ) { benchmark in
         for _ in benchmark.scaledIterations {
             blackHole(await BenchmarkStages.graphAndReachability(facts))
+        }
+    }
+
+    // Direction-optimizing BFS (Beamer, Asanović & Patterson 2012) against the sequential BFS, on a generated
+    // 500 000-node graph of degree 8: the reachability step alone.
+    let large = BenchmarkGraph(nodes: 500_000, degree: 8, roots: 16, seed: 3)
+    for parallel in [true, false] {
+        Benchmark("reachability 500k nodes \(parallel ? "direction-optimizing parallel" : "sequential") BFS") {
+            benchmark in
+            for _ in benchmark.scaledIterations {
+                blackHole(await BenchmarkStages.reachable(large, parallel: parallel))
+            }
         }
     }
 
