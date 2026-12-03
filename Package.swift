@@ -28,19 +28,19 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/g-cqd/AemiJSON.git",
-            revision: "187719d3903755a410f5894e251851fb2eb52aaf"
+            revision: "a4489d1cef03519606dcadcf622feeaf9579c737"
         ),
         .package(
             url: "https://github.com/g-cqd/AemiProtobuf.git",
-            revision: "05d5ec231cedcfa45675e921bfed30c6337364b9"
+            revision: "06c2f6da44930b168d2a3fcd88d63ef5a2bdd355"
         ),
         .package(
             url: "https://github.com/g-cqd/AemiRegex.git",
-            revision: "04f1a2c2bbf7e7312c502dd7b5dff3a80d33ee34"
+            revision: "85802c06b16e817d1cc47c2007112b02161bba28"
         ),
         .package(
             url: "https://github.com/g-cqd/AnalyzerKit.git",
-            revision: "c442c0fa31e1dfdca98f9f67bb5a85861927cf6f"
+            revision: "c9c444de57ec2c36a5a7f28158e859bcbb379fbf"
         ),
     ],
     targets: [
