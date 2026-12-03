@@ -89,6 +89,28 @@ no code reference) is reported as an unused type. A delegate that code names,
 such as `config.delegateClass = SceneDelegate.self` in the app delegate, is
 kept.
 
+## Dead branches
+
+`dead-branch` runs sparse conditional constant propagation (Wegman & Zadeck
+1991) over each function body: values flow only along edges that can run, so
+a branch is reported when its condition folds to `true` or `false` on every
+path that reaches it. It folds `Int` and `Bool` literals, `+ - * / %`,
+comparisons, `! && ||` and parentheses, through `let` and `var` names and
+plain `x = value` assignments.
+
+It trusts a name only when every use of it in the body is to one local
+declaration. These names are treated as unknown, so a branch on them is never
+reported:
+
+- parameters, properties and globals;
+- a name declared twice in the body (shadowing, or two sibling scopes);
+- a `var` that a method is called on, such as `flag.toggle()`;
+- a variable written inside a closure or a nested function, or passed
+  `inout`.
+
+Arithmetic that would trap at run time (an overflow, or a division by zero)
+folds to no constant.
+
 ## Confidence model
 
 Every finding's note carries its confidence, and the same level is a structured `confidence` field in the JSON report and SARIF `properties.confidence`. The levels:

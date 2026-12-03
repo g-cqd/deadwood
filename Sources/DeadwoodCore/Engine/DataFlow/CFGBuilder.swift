@@ -214,9 +214,17 @@ struct ControlFlowGraph: Sendable {
     var exceptionalEdges: [BlockID: [BlockID]] = [:]
 
     /// Variables the CFG writes to without placing the write: assigned
-    /// inside a closure or a nested function, or passed `inout` (`&x`).
+    /// inside a closure or a nested function, passed `inout` (`&x`), or a
+    /// `var` a method is called on (`flag.toggle()` may be mutating).
     /// Their value at any point is unknown.
     var unmodeledWrites: Set<String> = []
+
+    /// Names whose every reference in the body is to one local declaration:
+    /// a single `let`/`var` binding, read only inside its scope and after it.
+    /// Values are kept per name, so any other name (a parameter, a property,
+    /// a global, or one that two declarations share) is varying: Wegman &
+    /// Zadeck start what is defined outside the procedure at bottom.
+    var trackedNames: Set<String> = []
 
     init(functionName: String, file: String) {
         self.functionName = functionName
@@ -343,6 +351,9 @@ final class CFGBuilder: SyntaxVisitor {
             let writes = UnmodeledWriteCollector(viewMode: .sourceAccurate)
             writes.walk(body)
             cfg.unmodeledWrites = writes.names
+            let locals = LocalNameResolver(viewMode: .sourceAccurate)
+            locals.walk(body)
+            cfg.trackedNames = locals.trackedNames
         }
 
         applyUseDef(body: body)
@@ -1103,7 +1114,14 @@ private final class ClosureCaptureExtractor: SyntaxVisitor {
 /// closures and nested functions (they run at an unknown time, possibly
 /// several times), and `inout` arguments anywhere in the body.
 private final class UnmodeledWriteCollector: SyntaxVisitor {
-    private(set) var names: Set<String> = []
+    private var writes: Set<String> = []
+
+    /// Names a method is called on (`x.f()`), and the names declared `var`:
+    /// a method called on a `var` may mutate it.
+    private var methodReceivers: Set<String> = []
+    private var variables: Set<String> = []
+
+    var names: Set<String> { writes.union(methodReceivers.intersection(variables)) }
 
     /// Depth of closures and nested functions around the current node.
     private var deferredDepth = 0
@@ -1128,7 +1146,26 @@ private final class UnmodeledWriteCollector: SyntaxVisitor {
 
     override func visit(_ node: InOutExprSyntax) -> SyntaxVisitorContinueKind {
         if let name = Self.rootName(of: node.expression) {
-            names.insert(name)
+            writes.insert(name)
+        }
+        return .visitChildren
+    }
+
+    override func visit(_ node: FunctionCallExprSyntax) -> SyntaxVisitorContinueKind {
+        if let member = node.calledExpression.as(MemberAccessExprSyntax.self), let base = member.base,
+            let name = Self.rootName(of: base)
+        {
+            methodReceivers.insert(name)
+        }
+        return .visitChildren
+    }
+
+    override func visit(_ node: VariableDeclSyntax) -> SyntaxVisitorContinueKind {
+        guard node.bindingSpecifier.tokenKind == .keyword(.var) else { return .visitChildren }
+        for binding in node.bindings {
+            if let identifier = binding.pattern.as(IdentifierPatternSyntax.self) {
+                variables.insert(identifier.identifier.text)
+            }
         }
         return .visitChildren
     }
@@ -1137,7 +1174,7 @@ private final class UnmodeledWriteCollector: SyntaxVisitor {
         guard deferredDepth > 0, Self.isAssignment(node.operator),
             let name = Self.rootName(of: node.leftOperand)
         else { return .visitChildren }
-        names.insert(name)
+        writes.insert(name)
         return .visitChildren
     }
 
@@ -1164,5 +1201,79 @@ private final class UnmodeledWriteCollector: SyntaxVisitor {
             return rootName(of: subscriptCall.calledExpression)
         }
         return nil
+    }
+}
+
+// MARK: - Local names
+
+/// Finds the names a per-name lattice can trust: declared once in the body,
+/// by a plain `let`/`var` binding, and read only inside the declaring scope
+/// after the declaration. A name declared twice (shadowing, sibling scopes),
+/// bound by a parameter or a pattern, or read where its declaration is not in
+/// scope (so the read is of a parameter, a property or a global) is left out.
+private final class LocalNameResolver: SyntaxVisitor {
+    private var declarations: [String: [IdentifierPatternSyntax]] = [:]
+    private var parameters: Set<String> = []
+    private var references: [String: [DeclReferenceExprSyntax]] = [:]
+
+    override func visit(_ node: IdentifierPatternSyntax) -> SyntaxVisitorContinueKind {
+        declarations[node.identifier.text, default: []].append(node)
+        return .visitChildren
+    }
+
+    override func visit(_ node: FunctionParameterSyntax) -> SyntaxVisitorContinueKind {
+        parameters.insert((node.secondName ?? node.firstName).text)
+        return .visitChildren
+    }
+
+    override func visit(_ node: ClosureParameterSyntax) -> SyntaxVisitorContinueKind {
+        parameters.insert((node.secondName ?? node.firstName).text)
+        return .visitChildren
+    }
+
+    override func visit(_ node: ClosureShorthandParameterSyntax) -> SyntaxVisitorContinueKind {
+        parameters.insert(node.name.text)
+        return .visitChildren
+    }
+
+    override func visit(_ node: DeclReferenceExprSyntax) -> SyntaxVisitorContinueKind {
+        // `a.x` and `.x` name a member, not the local `x`.
+        if let member = node.parent?.as(MemberAccessExprSyntax.self), member.declName.id == node.id {
+            return .visitChildren
+        }
+        references[node.baseName.text, default: []].append(node)
+        return .visitChildren
+    }
+
+    var trackedNames: Set<String> {
+        var tracked: Set<String> = []
+        for (name, patterns) in declarations where patterns.count == 1 && !parameters.contains(name) {
+            guard let declaration = Self.statement(declaring: patterns[0]),
+                let scope = declaration.parent?.as(CodeBlockItemListSyntax.self)
+            else { continue }
+            let inScope = (references[name] ?? []).allSatisfy { reference in
+                reference.position >= declaration.endPosition && Self.isInside(Syntax(reference), scope.id)
+            }
+            if inScope { tracked.insert(name) }
+        }
+        return tracked
+    }
+
+    /// The statement of `let x = …` or `var x = …` declaring the pattern, or
+    /// nil for any other binding form (`if let`, `for x in`, `case let x`).
+    private static func statement(declaring pattern: IdentifierPatternSyntax) -> CodeBlockItemSyntax? {
+        guard let binding = pattern.parent?.as(PatternBindingSyntax.self),
+            let declaration = binding.parent?.parent?.as(VariableDeclSyntax.self)
+        else { return nil }
+        return declaration.parent?.as(CodeBlockItemSyntax.self)
+    }
+
+    private static func isInside(_ node: Syntax, _ ancestor: SyntaxIdentifier) -> Bool {
+        var current = node.parent
+        while let candidate = current {
+            if candidate.id == ancestor { return true }
+            current = candidate.parent
+        }
+        return false
     }
 }

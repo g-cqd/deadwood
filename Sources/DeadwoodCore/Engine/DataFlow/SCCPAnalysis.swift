@@ -343,8 +343,23 @@ private struct SCCPAnalysisSession {
             let id = binding.pattern.as(IdentifierPatternSyntax.self)
         {
             out[id.identifier.text] = Syntax(value)
+        } else if let (name, value) = Self.plainAssignment(in: syntax) {
+            // `x = value` defines `x` as an initializer would.
+            out[name] = value
         }
         return out
+    }
+
+    /// The name and value of `name = value`, looking through the statement
+    /// wrappers; nil for compound assignments and any other syntax.
+    private static func plainAssignment(in syntax: Syntax) -> (String, Syntax)? {
+        var node = syntax
+        if let item = node.as(CodeBlockItemSyntax.self) { node = Syntax(item.item) }
+        if let statement = node.as(ExpressionStmtSyntax.self) { node = Syntax(statement.expression) }
+        guard let infix = node.as(InfixOperatorExprSyntax.self), infix.operator.is(AssignmentExprSyntax.self),
+            let target = infix.leftOperand.as(DeclReferenceExprSyntax.self)
+        else { return nil }
+        return (target.baseName.text, Syntax(infix.rightOperand))
     }
 
     private func evaluateExpression(_ syntax: Syntax) -> LatticeValue {
@@ -367,7 +382,16 @@ private struct SCCPAnalysisSession {
         }
 
         if let declRef = syntax.as(DeclReferenceExprSyntax.self) {
-            return values[declRef.baseName.text] ?? .top
+            let name = declRef.baseName.text
+            guard cfg.trackedNames.contains(name) else { return .bottom }
+            return values[name] ?? .top
+        }
+
+        // `(a + b)`: one unlabeled element is a parenthesized expression.
+        if let tuple = syntax.as(TupleExprSyntax.self), tuple.elements.count == 1,
+            let element = tuple.elements.first, element.label == nil
+        {
+            return evaluateExpression(Syntax(element.expression))
         }
 
         if let infixExpr = syntax.as(InfixOperatorExprSyntax.self) {
@@ -403,11 +427,13 @@ private struct SCCPAnalysisSession {
 
         if case .int(let lhs) = left, case .int(let rhs) = right {
             switch opText {
-            case "+": return .constant(.int(lhs + rhs))
-            case "-": return .constant(.int(lhs - rhs))
-            case "*": return .constant(.int(lhs * rhs))
-            case "/": return rhs != 0 ? .constant(.int(lhs / rhs)) : .bottom
-            case "%": return rhs != 0 ? .constant(.int(lhs % rhs)) : .bottom
+            // An overflow or a division by zero traps at run time: nothing
+            // after it runs, and no constant may flow on.
+            case "+": return Self.unlessOverflow(lhs.addingReportingOverflow(rhs))
+            case "-": return Self.unlessOverflow(lhs.subtractingReportingOverflow(rhs))
+            case "*": return Self.unlessOverflow(lhs.multipliedReportingOverflow(by: rhs))
+            case "/": return rhs != 0 ? Self.unlessOverflow(lhs.dividedReportingOverflow(by: rhs)) : .bottom
+            case "%": return rhs != 0 ? Self.unlessOverflow(lhs.remainderReportingOverflow(dividingBy: rhs)) : .bottom
             case "==": return .constant(.bool(lhs == rhs))
             case "!=": return .constant(.bool(lhs != rhs))
             case "<": return .constant(.bool(lhs < rhs))
@@ -431,6 +457,10 @@ private struct SCCPAnalysisSession {
         return .bottom
     }
 
+    private static func unlessOverflow(_ result: (partialValue: Int, overflow: Bool)) -> LatticeValue {
+        result.overflow ? .bottom : .constant(.int(result.partialValue))
+    }
+
     private func evaluatePrefixOp(_ expr: PrefixOperatorExprSyntax) -> LatticeValue {
         let opText = expr.operator.text
         let operandValue = evaluateExpression(Syntax(expr.expression))
@@ -450,7 +480,7 @@ private struct SCCPAnalysisSession {
 
         case "-":
             if case .int(let value) = operand {
-                return .constant(.int(-value))
+                return Self.unlessOverflow(Int(0).subtractingReportingOverflow(value))
             }
             if case .double(let value) = operand {
                 return .constant(.double(-value))
@@ -537,7 +567,7 @@ private struct SCCPAnalysisSession {
 
     private mutating func updateValue(variable: String, value: LatticeValue) {
         let oldValue = values[variable] ?? .top
-        let newValue = oldValue.meet(value)
+        let newValue = cfg.trackedNames.contains(variable) ? oldValue.meet(value) : .bottom
 
         if newValue != oldValue {
             values[variable] = newValue
