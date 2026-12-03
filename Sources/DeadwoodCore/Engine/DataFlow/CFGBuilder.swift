@@ -400,6 +400,29 @@ final class CFGBuilder: SyntaxVisitor {
         currentBlockID = id
     }
 
+    /// Ends the current block with a jump to `target`.
+    private func jump(to target: BlockID) {
+        cfg.addEdge(from: currentBlockID, to: target)
+        cfg.blocks[currentBlockID]?.terminator = .branch(target)
+    }
+
+    /// Ends the current block with a jump to `target`, unless what it holds (a return, a break) already ended it.
+    private func fallThrough(to target: BlockID) {
+        guard cfg.blocks[currentBlockID]?.terminator == nil else { return }
+        jump(to: target)
+    }
+
+    /// Ends `block` with a two-way branch on `condition`: to `trueTarget` when it holds, else to `falseTarget`.
+    private func branch(_ block: BlockID, on condition: String, then trueTarget: BlockID, else falseTarget: BlockID) {
+        cfg.blocks[block]?.terminator = .conditionalBranch(
+            condition: condition,
+            trueTarget: trueTarget,
+            falseTarget: falseTarget
+        )
+        cfg.addEdge(from: block, to: trueTarget)
+        cfg.addEdge(from: block, to: falseTarget)
+    }
+
     // MARK: - Statement processing
 
     private func processCodeBlock(_ block: CodeBlockSyntax) {
@@ -429,38 +452,27 @@ final class CFGBuilder: SyntaxVisitor {
     }
 
     private func processStmt(_ stmt: StmtSyntax) {
-        if let exprStmt = stmt.as(ExpressionStmtSyntax.self) {
-            if let ifExpr = exprStmt.expression.as(IfExprSyntax.self) {
+        // One kind switch rather than a cast per kind of statement.
+        switch stmt.as(StmtSyntaxEnum.self) {
+        case .expressionStmt(let statement):
+            if let ifExpr = statement.expression.as(IfExprSyntax.self) {
                 processIfStatement(ifExpr)
-                return
-            } else if let switchExpr = exprStmt.expression.as(SwitchExprSyntax.self) {
+            } else if let switchExpr = statement.expression.as(SwitchExprSyntax.self) {
                 processSwitchStatement(switchExpr)
-                return
+            } else {
+                addStatementToCurrentBlock(Syntax(stmt))
             }
-        }
-
-        if let guardStmt = stmt.as(GuardStmtSyntax.self) {
-            processGuardStatement(guardStmt)
-        } else if let forStmt = stmt.as(ForStmtSyntax.self) {
-            processForStatement(forStmt)
-        } else if let whileStmt = stmt.as(WhileStmtSyntax.self) {
-            processWhileStatement(whileStmt)
-        } else if let repeatStmt = stmt.as(RepeatStmtSyntax.self) {
-            processRepeatWhileStatement(repeatStmt)
-        } else if let returnStmt = stmt.as(ReturnStmtSyntax.self) {
-            processReturnStatement(returnStmt)
-        } else if let throwStmt = stmt.as(ThrowStmtSyntax.self) {
-            processThrowStatement(throwStmt)
-        } else if let breakStmt = stmt.as(BreakStmtSyntax.self) {
-            processBreakStatement(breakStmt)
-        } else if let continueStmt = stmt.as(ContinueStmtSyntax.self) {
-            processContinueStatement(continueStmt)
-        } else if let fallthroughStmt = stmt.as(FallThroughStmtSyntax.self) {
-            processFallthroughStatement(fallthroughStmt)
-        } else if let doStmt = stmt.as(DoStmtSyntax.self) {
-            processDoStatement(doStmt)
-        } else {
-            addStatementToCurrentBlock(Syntax(stmt))
+        case .guardStmt(let statement): processGuardStatement(statement)
+        case .forStmt(let statement): processForStatement(statement)
+        case .whileStmt(let statement): processWhileStatement(statement)
+        case .repeatStmt(let statement): processRepeatWhileStatement(statement)
+        case .returnStmt(let statement): processReturnStatement(statement)
+        case .throwStmt(let statement): processThrowStatement(statement)
+        case .breakStmt(let statement): processBreakStatement(statement)
+        case .continueStmt(let statement): processContinueStatement(statement)
+        case .fallThroughStmt(let statement): processFallthroughStatement(statement)
+        case .doStmt(let statement): processDoStatement(statement)
+        default: addStatementToCurrentBlock(Syntax(stmt))
         }
     }
 
@@ -474,20 +486,11 @@ final class CFGBuilder: SyntaxVisitor {
         let elseBlock = newBlock()
         let mergeBlock = newBlock()
 
-        cfg.blocks[currentBlockID]?.terminator = .conditionalBranch(
-            condition: conditionText,
-            trueTarget: thenBlock,
-            falseTarget: elseBlock
-        )
-        cfg.addEdge(from: currentBlockID, to: thenBlock)
-        cfg.addEdge(from: currentBlockID, to: elseBlock)
+        branch(currentBlockID, on: conditionText, then: thenBlock, else: elseBlock)
 
         switchToBlock(thenBlock)
         processCodeBlock(ifStmt.body)
-        if cfg.blocks[currentBlockID]?.terminator == nil {
-            cfg.addEdge(from: currentBlockID, to: mergeBlock)
-            cfg.blocks[currentBlockID]?.terminator = .branch(mergeBlock)
-        }
+        fallThrough(to: mergeBlock)
 
         switchToBlock(elseBlock)
         if let elseBody = ifStmt.elseBody {
@@ -499,10 +502,7 @@ final class CFGBuilder: SyntaxVisitor {
                 processIfStatement(elseIf)
             }
         }
-        if cfg.blocks[currentBlockID]?.terminator == nil {
-            cfg.addEdge(from: currentBlockID, to: mergeBlock)
-            cfg.blocks[currentBlockID]?.terminator = .branch(mergeBlock)
-        }
+        fallThrough(to: mergeBlock)
 
         switchToBlock(mergeBlock)
     }
@@ -514,13 +514,7 @@ final class CFGBuilder: SyntaxVisitor {
         let elseBlock = newBlock()
         let continueBlock = newBlock()
 
-        cfg.blocks[currentBlockID]?.terminator = .conditionalBranch(
-            condition: conditionText,
-            trueTarget: continueBlock,
-            falseTarget: elseBlock
-        )
-        cfg.addEdge(from: currentBlockID, to: continueBlock)
-        cfg.addEdge(from: currentBlockID, to: elseBlock)
+        branch(currentBlockID, on: conditionText, then: continueBlock, else: elseBlock)
 
         switchToBlock(elseBlock)
         processCodeBlock(guardStmt.body)
@@ -534,67 +528,41 @@ final class CFGBuilder: SyntaxVisitor {
     }
 
     private func processForStatement(_ forStmt: ForStmtSyntax) {
-        let loopID = "loop_\(blockCounter)"
-        let headerBlock = newBlock()
-        let bodyBlock = newBlock()
-        let exitBlock = newBlock()
-
-        cfg.addEdge(from: currentBlockID, to: headerBlock)
-        cfg.blocks[currentBlockID]?.terminator = .branch(headerBlock)
-
-        switchToBlock(headerBlock)
-        cfg.blocks[headerBlock]?.isLoopHeader = true
-        addStatementToCurrentBlock(Syntax(forStmt.sequence))
-        cfg.blocks[headerBlock]?.terminator = .conditionalBranch(
+        processPreTestLoop(
+            test: Syntax(forStmt.sequence),
             condition: "for \(forStmt.pattern.description) in \(forStmt.sequence.description)",
-            trueTarget: bodyBlock,
-            falseTarget: exitBlock
+            body: forStmt.body
         )
-        cfg.addEdge(from: headerBlock, to: bodyBlock)
-        cfg.addEdge(from: headerBlock, to: exitBlock)
-
-        loopStack.append((header: headerBlock, exit: exitBlock, id: loopID))
-
-        switchToBlock(bodyBlock)
-        processCodeBlock(forStmt.body)
-        if cfg.blocks[currentBlockID]?.terminator == nil {
-            cfg.addEdge(from: currentBlockID, to: headerBlock)
-            cfg.blocks[currentBlockID]?.terminator = .branch(headerBlock)
-        }
-
-        loopStack.removeLast()
-        switchToBlock(exitBlock)
     }
 
     private func processWhileStatement(_ whileStmt: WhileStmtSyntax) {
+        processPreTestLoop(
+            test: Syntax(whileStmt.conditions),
+            condition: whileStmt.conditions.description,
+            body: whileStmt.body
+        )
+    }
+
+    /// A loop that tests before each pass (`for`, `while`): a header holding `test` that branches on `condition` into
+    /// `body` or out, and the body's end back to the header.
+    private func processPreTestLoop(test: Syntax, condition: String, body: CodeBlockSyntax) {
         let loopID = "loop_\(blockCounter)"
         let headerBlock = newBlock()
         let bodyBlock = newBlock()
         let exitBlock = newBlock()
 
-        cfg.addEdge(from: currentBlockID, to: headerBlock)
-        cfg.blocks[currentBlockID]?.terminator = .branch(headerBlock)
+        jump(to: headerBlock)
 
         switchToBlock(headerBlock)
         cfg.blocks[headerBlock]?.isLoopHeader = true
-        let conditionText = whileStmt.conditions.description
-        addStatementToCurrentBlock(Syntax(whileStmt.conditions))
-        cfg.blocks[headerBlock]?.terminator = .conditionalBranch(
-            condition: conditionText,
-            trueTarget: bodyBlock,
-            falseTarget: exitBlock
-        )
-        cfg.addEdge(from: headerBlock, to: bodyBlock)
-        cfg.addEdge(from: headerBlock, to: exitBlock)
+        addStatementToCurrentBlock(test)
+        branch(headerBlock, on: condition, then: bodyBlock, else: exitBlock)
 
         loopStack.append((header: headerBlock, exit: exitBlock, id: loopID))
 
         switchToBlock(bodyBlock)
-        processCodeBlock(whileStmt.body)
-        if cfg.blocks[currentBlockID]?.terminator == nil {
-            cfg.addEdge(from: currentBlockID, to: headerBlock)
-            cfg.blocks[currentBlockID]?.terminator = .branch(headerBlock)
-        }
+        processCodeBlock(body)
+        fallThrough(to: headerBlock)
 
         loopStack.removeLast()
         switchToBlock(exitBlock)
@@ -606,17 +574,13 @@ final class CFGBuilder: SyntaxVisitor {
         let conditionBlock = newBlock()
         let exitBlock = newBlock()
 
-        cfg.addEdge(from: currentBlockID, to: bodyBlock)
-        cfg.blocks[currentBlockID]?.terminator = .branch(bodyBlock)
+        jump(to: bodyBlock)
 
         loopStack.append((header: bodyBlock, exit: exitBlock, id: loopID))
 
         switchToBlock(bodyBlock)
         processCodeBlock(repeatStmt.body)
-        if cfg.blocks[currentBlockID]?.terminator == nil {
-            cfg.addEdge(from: currentBlockID, to: conditionBlock)
-            cfg.blocks[currentBlockID]?.terminator = .branch(conditionBlock)
-        }
+        fallThrough(to: conditionBlock)
 
         loopStack.removeLast()
 
@@ -624,13 +588,7 @@ final class CFGBuilder: SyntaxVisitor {
         cfg.blocks[conditionBlock]?.isLoopHeader = true
         let conditionText = repeatStmt.condition.description
         addStatementToCurrentBlock(Syntax(repeatStmt.condition))
-        cfg.blocks[conditionBlock]?.terminator = .conditionalBranch(
-            condition: conditionText,
-            trueTarget: bodyBlock,
-            falseTarget: exitBlock
-        )
-        cfg.addEdge(from: conditionBlock, to: bodyBlock)
-        cfg.addEdge(from: conditionBlock, to: exitBlock)
+        branch(conditionBlock, on: conditionText, then: bodyBlock, else: exitBlock)
 
         switchToBlock(exitBlock)
     }
@@ -690,10 +648,7 @@ final class CFGBuilder: SyntaxVisitor {
                     processStatement(statement.item)
                 }
 
-                if cfg.blocks[currentBlockID]?.terminator == nil {
-                    cfg.addEdge(from: currentBlockID, to: exitBlock)
-                    cfg.blocks[currentBlockID]?.terminator = .branch(exitBlock)
-                }
+                fallThrough(to: exitBlock)
 
             case .ifConfigDecl:
                 break
@@ -705,19 +660,26 @@ final class CFGBuilder: SyntaxVisitor {
     }
 
     private func processReturnStatement(_ returnStmt: ReturnStmtSyntax) {
-        addStatementToCurrentBlock(Syntax(returnStmt))
-        cfg.addEdge(from: currentBlockID, to: .exit)
-        cfg.blocks[currentBlockID]?.terminator = .return(
-            expression: returnStmt.expression?.description
-        )
+        leave(Syntax(returnStmt), as: .return(expression: returnStmt.expression?.description))
     }
 
     private func processThrowStatement(_ throwStmt: ThrowStmtSyntax) {
-        addStatementToCurrentBlock(Syntax(throwStmt))
-        cfg.addEdge(from: currentBlockID, to: .exit)
-        cfg.blocks[currentBlockID]?.terminator = .throw(
-            expression: throwStmt.expression.description
-        )
+        leave(Syntax(throwStmt), as: .throw(expression: throwStmt.expression.description))
+    }
+
+    /// Ends the current block at the function's exit with `terminator`, `statement` (the return or throw) its last.
+    private func leave(_ statement: Syntax, as terminator: Terminator) {
+        addStatementToCurrentBlock(statement)
+        end(with: terminator, to: .exit)
+    }
+
+    /// Ends the current block with `terminator`, and an edge to `target` where the jump has one (a `break` or
+    /// `continue` whose loop was not found has none).
+    private func end(with terminator: Terminator, to target: BlockID?) {
+        if let target {
+            cfg.addEdge(from: currentBlockID, to: target)
+        }
+        cfg.blocks[currentBlockID]?.terminator = terminator
     }
 
     private func processBreakStatement(_ breakStmt: BreakStmtSyntax) {
@@ -734,10 +696,7 @@ final class CFGBuilder: SyntaxVisitor {
                 nil
             }
 
-        if let target {
-            cfg.addEdge(from: currentBlockID, to: target)
-        }
-        cfg.blocks[currentBlockID]?.terminator = .break(target: target)
+        end(with: .break(target: target), to: target)
     }
 
     private func processContinueStatement(_ continueStmt: ContinueStmtSyntax) {
@@ -750,10 +709,7 @@ final class CFGBuilder: SyntaxVisitor {
                 loopStack.last?.header
             }
 
-        if let target {
-            cfg.addEdge(from: currentBlockID, to: target)
-        }
-        cfg.blocks[currentBlockID]?.terminator = .continue(target: target)
+        end(with: .continue(target: target), to: target)
     }
 
     private func processFallthroughStatement(_ fallthroughStmt: FallThroughStmtSyntax) {
@@ -780,10 +736,7 @@ final class CFGBuilder: SyntaxVisitor {
 
         let throwingBlocks = [entryBlock] + cfg.blockOrder[firstBodyBlock...]
         let mergeBlock = newBlock()
-        if cfg.blocks[currentBlockID]?.terminator == nil {
-            cfg.addEdge(from: currentBlockID, to: mergeBlock)
-            cfg.blocks[currentBlockID]?.terminator = .branch(mergeBlock)
-        }
+        fallThrough(to: mergeBlock)
 
         for catchClause in doStmt.catchClauses {
             let catchBlock = newBlock()
@@ -792,10 +745,7 @@ final class CFGBuilder: SyntaxVisitor {
             }
             switchToBlock(catchBlock)
             processCodeBlock(catchClause.body)
-            if cfg.blocks[currentBlockID]?.terminator == nil {
-                cfg.addEdge(from: currentBlockID, to: mergeBlock)
-                cfg.blocks[currentBlockID]?.terminator = .branch(mergeBlock)
-            }
+            fallThrough(to: mergeBlock)
         }
 
         switchToBlock(mergeBlock)
