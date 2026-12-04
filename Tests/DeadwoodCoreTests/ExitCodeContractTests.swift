@@ -56,11 +56,18 @@ import Testing
         return root
     }
 
-    private static func status(_ arguments: [String], in root: URL) throws -> Int32 {
+    private static func status(
+        _ arguments: [String],
+        in root: URL,
+        environment: [String: String] = [:]
+    ) throws -> Int32 {
         let process = Process()
         process.executableURL = try executable()
         process.arguments = [subcommand] + arguments + cacheFlags
         process.currentDirectoryURL = root
+        if !environment.isEmpty {
+            process.environment = ProcessInfo.processInfo.environment.merging(environment) { $1 }
+        }
         process.standardOutput = FileHandle.nullDevice
         process.standardError = FileHandle.nullDevice
         try process.run()
@@ -96,6 +103,42 @@ import Testing
             table += [(["finding"], 0), (["finding", "--strict"], 1)]
         }
         try Self.expect(table)
+    }
+
+    @Test func `a whole-job limit stops the run with 75, never a clean or partial report`() throws {
+        let root = try Self.workspace()
+        defer {
+            try? FileManager.default.setAttributes(
+                [.posixPermissions: 0o644],
+                ofItemAtPath: root.appending(path: "locked/A.swift").path
+            )
+            try? FileManager.default.removeItem(at: root)
+        }
+        #expect(try Self.status(["clean", "finding"], in: root, environment: ["ANALYZER_MAX_FILES": "1"]) == 75)
+        #expect(try Self.status(["clean"], in: root, environment: ["ANALYZER_MAX_BYTES": "8"]) == 75)
+    }
+
+    @Test func `a path that a link leads out of the working directory is not read`() throws {
+        let root = try Self.workspace()
+        let outside = FileManager.default.temporaryDirectory.appending(
+            path: "\(Self.tool)-outside-\(UUID().uuidString)"
+        )
+        try Data("struct Secret {}\n".utf8).write(to: outside)
+        defer {
+            try? FileManager.default.setAttributes(
+                [.posixPermissions: 0o644],
+                ofItemAtPath: root.appending(path: "locked/A.swift").path
+            )
+            try? FileManager.default.removeItem(at: root)
+            try? FileManager.default.removeItem(at: outside)
+        }
+        try FileManager.default.createSymbolicLink(
+            atPath: root.appending(path: "Leak.swift").path,
+            withDestinationPath: outside.path
+        )
+        // With the link dropped there is no Swift input left: a usage error, not an analysis of the target.
+        #expect(try Self.status(["Leak.swift"], in: root) == 64)
+        #expect(try Self.status(["clean", "Leak.swift"], in: root) == 0)
     }
 
     @Test func `usage errors are 64: an unknown option, a missing path, no Swift file`() throws {

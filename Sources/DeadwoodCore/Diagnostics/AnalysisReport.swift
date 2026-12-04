@@ -31,6 +31,9 @@ public struct AnalysisReport: Sendable, Codable {
     /// cancelled run therefore carries no findings at all, and callers must treat
     /// it as a failed run rather than a clean one.
     public var wasCancelled = false
+    /// The whole-job limit the scan reached (``JobLimits``), if any: like a cancellation, the corpus is not whole. Not
+    /// encoded; the CLI exits 75 without writing a report.
+    public var limitReached: String? = nil
     /// Informational notes for stderr (e.g. the `--index-store` fallback
     /// message, or a one-line index summary). Never affects exit status.
     public var notes: [String] = []

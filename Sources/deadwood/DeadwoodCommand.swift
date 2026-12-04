@@ -179,6 +179,10 @@ struct Analyze: AsyncParsableCommand {
             standardError.write(Data((IndexOptions.missingIndex(ToolInfo.name, reason: unavailable) + "\n").utf8))
             throw ExitCode(ExitStatus.badConfiguration.rawValue)
         }
+        if let limit = report.limitReached {
+            note("deadwood: \(limit); no findings reported")
+            throw ExitCode(ExitStatus.limitReached.rawValue)
+        }
         if report.wasCancelled {
             note("deadwood: run cancelled before the corpus was complete; no findings reported")
             throw ExitCode(ExitStatus.internalFailure.rawValue)
@@ -434,7 +438,14 @@ struct Analyze: AsyncParsableCommand {
     ) throws -> (swiftFiles: [String], projectFiles: [String]) {
         var files: Set<String> = []
         var projectFiles: Set<String> = []
+        let current = FileManager.default.currentDirectoryPath
         for path in input.paths {
+            // A path spelled inside the current directory that a link leads out of is not read (a committed
+            // Sources/x.swift -> /etc/passwd handed over in a list of changed files).
+            if SourcePath.escapes(path, root: current) {
+                note("deadwood: \(path) leads out of \(current) through a link; not read")
+                continue
+            }
             guard
                 // Resolved first: attributesOfItem does not traverse a final symlink,
                 // so a linked Sources/ would classify as a "file", degrade, and

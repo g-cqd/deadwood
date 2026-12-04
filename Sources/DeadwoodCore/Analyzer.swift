@@ -111,6 +111,10 @@ public struct Analyzer: Sendable {
                         deadStoresEnabled: deadStoresEnabled
                     )
                 }
+            } catch let limit as JobLimits.Exceeded {
+                // A limit stops the scan as a cancellation does, and for the same reason reports nothing.
+                report.limitReached = limit.description
+                return report
             } catch {
                 // Abort, never truncate: deadwood decides "unused" by finding no reference anywhere, so a partial
                 // corpus turns live declarations into false positives. The scanner does not touch the cache when

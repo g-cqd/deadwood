@@ -10,8 +10,8 @@ process, is trusted only once it passes an ownership check.
 
 | Input | Source | Trust | Limit | Tests |
 |---|---|---|---|---|
-| Swift sources of the checkout | pull request | untrusted | per file by AnalyzerKit's `BoundedFileReader`; per run by `JobLimits` (`ANALYZER_MAX_FILES`, `ANALYZER_MAX_BYTES`, `ANALYZER_TIME_LIMIT`) once deadwood's AnalyzerKit pin reaches 7fb5d5b; deep files are analysed or listed as skipped | `a deep file is analysed or listed as skipped, and the corpus still reports`, `the single-file entry point lists a file nested past the limit instead of walking it` |
-| Command-line paths and options | CI | untrusted | unknown options, missing paths and an input with no Swift file are usage errors (64) | `usage errors are 64: an unknown option, a missing path, no Swift file` |
+| Swift sources of the checkout | pull request | untrusted | per file by AnalyzerKit's `BoundedFileReader`; per run by `JobLimits` (`ANALYZER_MAX_FILES`, `ANALYZER_MAX_BYTES`, `ANALYZER_TIME_LIMIT`), exit 75 with no report; deep files are analysed or listed as skipped | `a whole-job limit stops the run with 75, never a clean or partial report`, `a deep file is analysed or listed as skipped, and the corpus still reports`, `the single-file entry point lists a file nested past the limit instead of walking it` |
+| Command-line paths and options | CI | untrusted | unknown options, missing paths and an input with no Swift file are usage errors (64); a path that a link leads out of the working directory is not read | `usage errors are 64: an unknown option, a missing path, no Swift file`, `a path that a link leads out of the working directory is not read` |
 | `.deadwood.json` and rule selection | pull request | untrusted | unknown keys fail with 78 naming the file and key; unknown region names and rules fail rather than silently narrowing | `an unknown key fails with 78 and names the file and the key`, `an unknown region name fails the config, not silently`, `rules chooses the rules that run, and an unknown one is a usage error` |
 | Suppression directives | pull request | untrusted | duplicates and unknown rules in directives are reported; swift-ci's coverage-drift report lists those a change adds or removes | `directives retain their cache shape reasons duplicates and unknown rule behavior` |
 | The index store | build output | partly trusted | a path that is not an index store is refused and nothing is created in it; a required store that is missing is reported, never silently replaced by syntax only | `a path that is not an index store is refused, and nothing is created in it`, `required index store reports unavailable instead of falling back to syntax` |
@@ -27,5 +27,4 @@ process, is trusted only once it passes an ownership check.
 
 ## Residual risks
 
-- Until deadwood's AnalyzerKit pin moves to 7fb5d5b, the whole-job limits and link-escape filtering are not in its
-  release; per-file caps are.
+- Release archives before 0.17.4 bundle the Swift toolchain's ICU (76.1, CVE-2026-137326); 0.17.4 links none.
