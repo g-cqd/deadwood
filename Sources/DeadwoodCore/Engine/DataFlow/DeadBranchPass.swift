@@ -1,9 +1,10 @@
+internal import AemiText
+import SwiftSyntax
+import SymbolFacts
+
 //  New in deadwood: bridges the lifted SCCP machinery to the Analyzer
 //  pipeline. Consumes already-parsed trees — SSA re-read and re-parsed
 //  every file inside the reachability detector.
-
-import SwiftSyntax
-import SymbolFacts
 
 #if canImport(FoundationEssentials)
     import FoundationEssentials

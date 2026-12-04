@@ -1,3 +1,4 @@
+import AemiIO
 import AnalyzerCLI
 import AnalyzerConfiguration
 public import ArgumentParser
@@ -6,7 +7,6 @@ import DeadwoodCore
 import ProjectModel
 import ReportSupport
 import SourceCorpus
-import SystemPackage
 
 #if canImport(FoundationEssentials)
     import FoundationEssentials
@@ -14,12 +14,11 @@ import SystemPackage
     import Foundation
 #endif
 
-/// Stand-in for `FileHandle.standardError`, which lives in corelibs Foundation:
-/// linking it would re-link ~51 MiB of ICU into every Linux binary. Keeps the
-/// `.write(Data(...))` shape of the call sites so nothing else changes.
+/// Standard error without corelibs Foundation's `FileHandle` (~51 MiB of ICU on Linux), through AemiIO's
+/// `DescriptorWriter`. Keeps the `.write(Data(...))` shape of the call sites so nothing else changes.
 private struct StandardErrorHandle {
     func write(_ bytes: Data) {
-        _ = try? FileDescriptor.standardError.writeAll(bytes)
+        try? DescriptorWriter.standardError.write(bytes)
     }
 }
 

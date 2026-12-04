@@ -1,7 +1,8 @@
-//  Lifted from SwiftStaticAnalysis (MIT) — UnusedCodeDetector/DataFlow/CFGBuilder.swift.
-
+internal import AemiText
 import SwiftSyntax
 import SymbolFacts
+
+//  Lifted from SwiftStaticAnalysis (MIT) — UnusedCodeDetector/DataFlow/CFGBuilder.swift.
 
 #if canImport(FoundationEssentials)
     import FoundationEssentials

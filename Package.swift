@@ -21,11 +21,11 @@ let package = Package(
     dependencies: [
         .package(url: "https://github.com/swiftlang/swift-syntax.git", exact: "604.0.0"),
         .package(url: "https://github.com/apple/swift-argument-parser.git", exact: "1.8.2"),
-        .package(url: "https://github.com/apple/swift-system.git", exact: "1.9.0"),
         .package(
             url: "https://github.com/swiftlang/indexstore-db.git",
             revision: "0390867818c28241af4650eb4ef29af5669335a3"
         ),
+        .package(url: "https://github.com/g-cqd/Aemi.git", revision: "6fedd6afa051a1f3fc4d0f1a5ec95e7ea543fd14"),
         .package(
             url: "https://github.com/g-cqd/AemiJSON.git",
             revision: "c8d5988a5964b046c94bb13260d3bfd5402ba334"
@@ -40,7 +40,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/g-cqd/AnalyzerKit.git",
-            revision: "0b0371553b39ee38468ef56236e847f35b31faee"
+            revision: "53c15b68a2dcffe26a52d4d1081a6e047a6f156f"
         ),
     ],
     targets: [
@@ -48,6 +48,7 @@ let package = Package(
             name: "DeadwoodCore",
             dependencies: [
                 .product(name: "ProjectModel", package: "AnalyzerKit"),
+                .product(name: "AemiText", package: "Aemi"),
                 .product(name: "AemiRegex", package: "AemiRegex"),
                 .product(name: "CorpusScan", package: "AnalyzerKit"),
                 .product(name: "SymbolFacts", package: "AnalyzerKit"),
@@ -77,12 +78,12 @@ let package = Package(
             name: "deadwood",
             dependencies: [
                 "DeadwoodCore",
+                .product(name: "AemiIO", package: "Aemi"),
                 .product(name: "AnalyzerCLI", package: "AnalyzerKit"),
                 .product(name: "SourceCorpus", package: "AnalyzerKit"),
                 .product(name: "CorpusScan", package: "AnalyzerKit"),
                 .product(name: "ReportSupport", package: "AnalyzerKit"),
                 .product(name: "ArgumentParser", package: "swift-argument-parser"),
-                .product(name: "SystemPackage", package: "swift-system"),
             ],
             swiftSettings: strictSwiftSettings
         ),

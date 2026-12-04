@@ -1,3 +1,4 @@
+internal import AemiText
 internal import ControlFlow
 import ProjectModel
 import SymbolFacts

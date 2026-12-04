@@ -1,8 +1,9 @@
-//  Lifted from SwiftStaticAnalysis (MIT) — UnusedCodeDetector/DataFlow/SCCPAnalysis.swift.
-//  Trimmed: the debug-description extension.
-
+internal import AemiText
 import SwiftSyntax
 import SymbolFacts
+
+//  Lifted from SwiftStaticAnalysis (MIT) — UnusedCodeDetector/DataFlow/SCCPAnalysis.swift.
+//  Trimmed: the debug-description extension.
 
 #if canImport(FoundationEssentials)
     import FoundationEssentials
