@@ -1,4 +1,5 @@
 public import ProjectModel
+public import ReportSupport
 
 /// Every diagnostic the tool can emit. Raw values are the public rule ids
 /// used in configuration, suppression directives, and SARIF.
@@ -150,3 +151,5 @@ public enum RuleID: String, CaseIterable, Sendable, Codable {
         }
     }
 }
+
+extension RuleID: AnalyzerRuleDescriptor {}

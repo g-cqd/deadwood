@@ -1,3 +1,4 @@
+internal import ReportSupport
 //  New in deadwood: maps engine `UnusedCode` results onto the stable
 //  `Finding` contract (rule ids, severities, messages), collapsing member
 //  findings into their flagged enclosing type.

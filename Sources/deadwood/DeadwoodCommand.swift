@@ -319,16 +319,7 @@ struct Analyze: AsyncParsableCommand {
 
     /// `--rules`: only the rules named run; an unknown name is a usage error.
     private func applyRules(to configuration: inout Configuration) throws {
-        guard let wanted = rules.rules else { return }
-        for name in wanted where RuleID(rawValue: name) == nil {
-            throw ValidationError("no rule named \(name); `deadwood rules` lists them")
-        }
-        for rule in RuleID.allCases where !wanted.contains(rule.rawValue) {
-            configuration.rules[rule.rawValue, default: Configuration.RuleSettings()].enabled = false
-        }
-        for name in wanted {
-            configuration.rules[name, default: Configuration.RuleSettings()].enabled = true
-        }
+        try AnalyzerCLISupport.applyRuleSelection(rules.rules, toolName: ToolInfo.name, to: &configuration)
     }
 
     /// The cache's root (`--cache-path`, or the user cache directory) and the workspace the run serves (ADR-0011);
@@ -376,36 +367,11 @@ struct Analyze: AsyncParsableCommand {
 
     /// `body`'s value, or its error on stderr and `status`.
     private func orExit<T>(_ status: ExitStatus, _ body: () throws -> T) throws -> T {
-        do {
-            return try body()
-        } catch {
-            standardError.write(Data("deadwood: \(error)\n".utf8))
-            throw ExitCode(status.rawValue)
-        }
+        try AnalyzerCLISupport.orExit(toolName: ToolInfo.name, status: status, body)
     }
 
     private func loadConfiguration() throws -> Configuration {
-        do {
-            return try loadConfigurationUncaught()
-        } catch let error as ExitCode {
-            throw error
-        } catch {
-            standardError.write(Data("deadwood: \(error)\n".utf8))
-            throw ExitCode(ExitStatus.badConfiguration.rawValue)
-        }
-    }
-
-    /// `--config`, or the configuration directory's shared and own files (ADR-0020).
-    private func loadConfigurationUncaught() throws -> Configuration {
-        let (configuration, sources) = try Configuration.resolve(
-            explicit: input.config,
-            currentDirectory: FileManager.default.currentDirectoryPath,
-            analyzedPaths: input.paths
-        )
-        if output.verbose {
-            for line in sources.verboseLines(tool: ToolInfo.name) { standardError.write(Data((line + "\n").utf8)) }
-        }
-        return configuration
+        try AnalyzerCLISupport.loadConfiguration(toolName: ToolInfo.name, input: input, verbose: output.verbose)
     }
 
     /// Deterministic discovery: directories are walked by `SourceDiscovery`,
@@ -470,48 +436,11 @@ struct Rules: ParsableCommand {
     var rule: String?
 
     func run() throws {
-        if let rule {
-            guard let id = RuleID(rawValue: rule) else {
-                let known = RuleID.allCases.map(\.rawValue).joined(separator: ", ")
-                throw ValidationError("unknown rule \"\(rule)\" — known rules: \(known)")
-            }
-            print("\(id.rawValue)  [default: \(id.defaultSeverity.rawValue)]")
-            print("")
-            print(id.explanation)
-            return
-        }
-        for rule in RuleID.allCases {
-            print("\(rule.rawValue)  [\(rule.defaultSeverity.rawValue)]")
-            print("    \(rule.summary)")
-        }
-        print(
-            """
-
-            Suppression:
-              // @dw:accept -- <why this finding is intentional>
-              // @dw:accept:this <rule|all> [-- reason]
-              // @dw:accept:next <rule|all> [-- reason]
-              // @dw:disable <rule|all> … // @dw:enable <rule|all>
-            """
+        try AnalyzerCLISupport.printRules(
+            RuleID.self,
+            selected: rule,
+            suppressionPrefix: "dw",
+            suppressionReasonHint: "why this finding is intentional"
         )
-    }
-}
-
-/// The configuration's `exclude` and the command line's `--exclude-path`, as one filter.
-struct CombinedExclusion: Sendable {
-    let fromFile: PathFilter
-    let commandLine: PathFilter
-
-    var isEmpty: Bool { fromFile.isEmpty && commandLine.isEmpty }
-    func excludes(_ path: String) -> Bool { fromFile.excludes(path) || commandLine.excludes(path) }
-}
-
-extension OutputFormat {
-    init(_ format: OutputOptions.Format) {
-        switch format {
-        case .xcode: self = .xcode
-        case .json: self = .json
-        case .sarif: self = .sarif
-        }
     }
 }

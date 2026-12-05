@@ -1,3 +1,4 @@
+internal import ReportSupport
 //  Lifted from SwiftStaticAnalysis (MIT) — UnusedCodeDetector/Configuration/UnusedCodeConfiguration.swift.
 //  Trimmed: index-store fields (indexStorePath, autoBuild, sandbox/hybrid/
 //  stale-index switches), incremental-cache fields, and the AnalysisLogger —

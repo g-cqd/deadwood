@@ -1,28 +1,13 @@
-internal import AemiJSON
 public import AnalyzerConfiguration
-public import ProjectModel
-public import SourceCorpus
-
-#if canImport(FoundationEssentials)
-    import FoundationEssentials
-#else
-    import Foundation
-#endif
+@_exported public import ReportSupport
 
 /// Analyzer configuration, loadable from `.deadwood.json`.
 ///
 /// Malformed configuration is a hard, typed failure — the analyzer fails
 /// closed rather than running with rules silently dropped.
-public struct Configuration: Sendable, Codable, Equatable {
-    public struct RuleSettings: Sendable, Codable, Equatable {
-        public var enabled: Bool?
-        public var severity: Severity?
-
-        public init(enabled: Bool? = nil, severity: Severity? = nil) {
-            self.enabled = enabled
-            self.severity = severity
-        }
-    }
+public struct Configuration: AnalyzerToolConfiguration {
+    public typealias Rule = RuleID
+    public typealias RuleSettings = ReportSupport.RuleSettings
 
     /// Keyed by `RuleID` raw value. Unknown keys are rejected at load time so
     /// a typo can't silently disable nothing.
@@ -94,12 +79,6 @@ public struct Configuration: Sendable, Codable, Equatable {
     /// Whether production mode is on.
     public var isProductionMode: Bool { production ?? false }
 
-    /// The parsed region selection; throws on an unknown region name from
-    /// either key.
-    public func regionSelection() throws(UnknownRegionName) -> RegionSelection {
-        try RegionSelection(include: includeRegions, exclude: excludeRegions)
-    }
-
     public static let `default` = Configuration()
 
     /// What the shared configuration reader checks this tool's keys against (ADR-0020); the shared keys are its own.
@@ -108,74 +87,4 @@ public struct Configuration: Sendable, Codable, Equatable {
         fileName: ".deadwood.json",
         keys: ["rules", "production", "testsGlob"]
     )
-
-    /// The configuration of a run (ADR-0020): `explicit` (`--config`) or the configuration directory's
-    /// `.swift-analyzers.json` and `.deadwood.json`, merged, every key checked; the built-in default when there is none.
-    public static func resolve(
-        explicit: String?,
-        currentDirectory: String,
-        analyzedPaths: [String]
-    ) throws(DeadwoodError) -> (configuration: Configuration, sources: SharedConfiguration.Resolved) {
-        let resolved: SharedConfiguration.Resolved
-        do {
-            resolved = try SharedConfiguration.resolve(
-                for: sharedReading,
-                explicit: explicit,
-                currentDirectory: currentDirectory,
-                analyzedPaths: analyzedPaths
-            )
-        } catch .unreadable(let path, let reason) {
-            throw .configurationUnreadable(path: path, underlying: reason)
-        } catch {
-            throw .configurationInvalid(path: error.path, detail: error.reason)
-        }
-        guard let directory = resolved.directory, let last = resolved.sources.last else { return (.default, resolved) }
-        let configuration = try decoded(Data(resolved.json), path: last.path, root: directory)
-        return (configuration, resolved)
-    }
-
-    /// The configuration in the file at `path`, read as `--config` reads it.
-    public static func load(path: String) throws(DeadwoodError) -> Configuration {
-        try resolve(
-            explicit: path,
-            currentDirectory: FileManager.default.currentDirectoryPath,
-            analyzedPaths: []
-        ).configuration
-    }
-
-    /// `data` decoded and checked: rule ids, value ranges, region names. `root` anchors `exclude` globs.
-    static func decoded(_ data: Data, path: String, root: String) throws(DeadwoodError) -> Configuration {
-        var config: Configuration
-        do {
-            config = try AemiJSON.JSONDecoder().decode(Configuration.self, from: [UInt8](data))
-        } catch {
-            throw .configurationInvalid(path: path, detail: String(describing: error))
-        }
-        config.root = root
-        if let bogus = config.rules.keys.first(where: { RuleID(rawValue: $0) == nil }) {
-            throw .configurationInvalid(path: path, detail: "unknown rule id \"\(bogus)\"")
-        }
-        do {
-            _ = try config.regionSelection()
-        } catch {
-            throw .configurationInvalid(path: path, detail: error.description)
-        }
-        return config
-    }
-
-    public func isEnabled(_ rule: RuleID) -> Bool {
-        rules[rule.rawValue]?.enabled ?? rule.enabledByDefault
-    }
-
-    public func severity(for rule: RuleID) -> Severity {
-        rules[rule.rawValue]?.severity ?? rule.defaultSeverity
-    }
-
-    /// `exclude` as one filter; build it once for many paths.
-    public var pathFilter: PathFilter { PathFilter(exclude, root: root) }
-
-    /// Whether `exclude` keeps findings in `path` out of the report.
-    public func isExcluded(path: String) -> Bool {
-        pathFilter.excludes(path)
-    }
 }
