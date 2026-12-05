@@ -1,3 +1,4 @@
+internal import SourceCorpus
 internal import ControlFlow
 
 //  CSR (Compressed Sparse Row) dense graph representation for parallel and sequential BFS:

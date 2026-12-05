@@ -25,22 +25,22 @@ let package = Package(
             url: "https://github.com/swiftlang/indexstore-db.git",
             revision: "0390867818c28241af4650eb4ef29af5669335a3"
         ),
-        .package(url: "https://github.com/g-cqd/Aemi.git", revision: "b86504c0479f3e566490e447febc8d70a621822b"),
+        .package(url: "https://github.com/g-cqd/Aemi.git", revision: "3f1a8630486aded74a342b16cd6110d159ea6531"),
         .package(
             url: "https://github.com/g-cqd/AemiJSON.git",
-            revision: "c8279962315caa365e273f85da512b64ac046e6b"
+            revision: "90e30b91b77934231a1ae14ffe7d379f533a913e"
         ),
         .package(
             url: "https://github.com/g-cqd/AemiProtobuf.git",
-            revision: "6813c56fddf7cd43787bc5e8225fa242f64c91db"
+            revision: "58e64a2a9950f352ef81b392d78506a4d7fb4f88"
         ),
         .package(
             url: "https://github.com/g-cqd/AemiRegex.git",
-            revision: "0afa4b8ec39dee2b75002e69fe95dea2ae7ecf12"
+            revision: "128b00754b637a43be030d93ccc3960884208425"
         ),
         .package(
             url: "https://github.com/g-cqd/AnalyzerKit.git",
-            revision: "41227dd7142c1f05993f4173dd7b07ff89337a88"
+            revision: "908dcb049474226d25043a7d935ea33e0b59d37e"
         ),
     ],
     targets: [
@@ -90,6 +90,7 @@ let package = Package(
         .testTarget(
             name: "DeadwoodCoreTests",
             dependencies: [
+                .product(name: "AnalyzerTestKit", package: "AnalyzerKit"),
                 "DeadwoodCore", .product(name: "SourceCorpus", package: "AnalyzerKit"),
                 .product(name: "Suppression", package: "AnalyzerKit"),
                 .product(name: "ReportSupport", package: "AnalyzerKit"),

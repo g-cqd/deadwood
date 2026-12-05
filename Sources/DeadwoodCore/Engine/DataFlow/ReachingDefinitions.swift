@@ -1,3 +1,4 @@
+internal import SourceCorpus
 //  Lifted from SwiftStaticAnalysis (MIT) — UnusedCodeDetector/DataFlow/ReachingDefinitions.swift.
 //  Changes during the lift: `Heap` replaced by the CollectionShims
 //  BinaryHeap; model types nested under the analysis; the

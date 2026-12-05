@@ -1,3 +1,4 @@
+internal import SourceCorpus
 //  Lifted from SwiftStaticAnalysis (MIT) — UnusedCodeDetector/DataFlow/LiveVariableAnalysis.swift.
 //  Changes during the lift: `Heap` (swift-collections) replaced by the
 //  CollectionShims BinaryHeap; result/model types nested under the analysis;
