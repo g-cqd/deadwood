@@ -14,15 +14,7 @@ import SourceCorpus
     import Foundation
 #endif
 
-/// Standard error without corelibs Foundation's `FileHandle` (~51 MiB of ICU on Linux), through AemiIO's
-/// `DescriptorWriter`. Keeps the `.write(Data(...))` shape of the call sites so nothing else changes.
-private struct StandardErrorHandle {
-    func write(_ bytes: Data) {
-        try? DescriptorWriter.standardError.write(bytes)
-    }
-}
-
-private let standardError = StandardErrorHandle()
+private let standardError = StandardErrorWriter.standard
 
 @main
 struct DeadwoodCommand: AsyncParsableCommand {
