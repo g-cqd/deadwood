@@ -168,7 +168,11 @@ struct SCCPResult: Sendable {
 
 // MARK: - SCCPAnalysis
 
-/// Sparse conditional constant propagation.
+/// Sparse conditional constant propagation (Wegman & Zadeck 1991, "Constant
+/// Propagation with Conditional Branches"): values flow only along edges found
+/// executable, and a branch is executable only if its condition may take that
+/// direction. Values are kept per name, so only names with one local
+/// declaration are tracked (``ControlFlowGraph/trackedNames``).
 final class SCCPAnalysis: Sendable {
     /// Configuration for the analysis.
     struct Configuration: Sendable {
