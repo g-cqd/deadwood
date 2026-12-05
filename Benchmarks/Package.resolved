@@ -1,180 +1,180 @@
 {
-  "originHash" : "eb1d58c6c4b43bf123a338601e4a910163d8908097fc57f3ca6c59cfc6e55204",
-  "pins" : [
+  "originHash": "eb1d58c6c4b43bf123a338601e4a910163d8908097fc57f3ca6c59cfc6e55204",
+  "pins": [
     {
-      "identity" : "aemi",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/g-cqd/Aemi.git",
-      "state" : {
-        "revision" : "bfd74c8ca7d26531f8d71e6c4635c7370009b3ba"
+      "identity": "aemi",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/g-cqd/Aemi.git",
+      "state": {
+        "revision": "b86504c0479f3e566490e447febc8d70a621822b"
       }
     },
     {
-      "identity" : "aemijson",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/g-cqd/AemiJSON.git",
-      "state" : {
-        "revision" : "a98f407d7817d5e27b8ca68a679bebaf90c9b6a8"
+      "identity": "aemijson",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/g-cqd/AemiJSON.git",
+      "state": {
+        "revision": "c8279962315caa365e273f85da512b64ac046e6b"
       }
     },
     {
-      "identity" : "aemiprotobuf",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/g-cqd/AemiProtobuf.git",
-      "state" : {
-        "revision" : "f07cd5d552b9d90c58aeaf346735953c66ef92ae"
+      "identity": "aemiprotobuf",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/g-cqd/AemiProtobuf.git",
+      "state": {
+        "revision": "6813c56fddf7cd43787bc5e8225fa242f64c91db"
       }
     },
     {
-      "identity" : "aemiregex",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/g-cqd/AemiRegex.git",
-      "state" : {
-        "revision" : "2002089ccc150f408d4fe9f5823aaab14a368ba0"
+      "identity": "aemiregex",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/g-cqd/AemiRegex.git",
+      "state": {
+        "revision": "0afa4b8ec39dee2b75002e69fe95dea2ae7ecf12"
       }
     },
     {
-      "identity" : "analyzerkit",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/g-cqd/AnalyzerKit.git",
-      "state" : {
-        "revision" : "cfe9904f2f0e53f971b41ebc72d0dc1ef13d36e5"
+      "identity": "analyzerkit",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/g-cqd/AnalyzerKit.git",
+      "state": {
+        "revision": "41227dd7142c1f05993f4173dd7b07ff89337a88"
       }
     },
     {
-      "identity" : "hdrhistogram-swift",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/HdrHistogram/hdrhistogram-swift.git",
-      "state" : {
-        "revision" : "c2e1210df04b4fff47e53f2f9dad9cc45ae15d63",
-        "version" : "0.2.0"
+      "identity": "hdrhistogram-swift",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/HdrHistogram/hdrhistogram-swift.git",
+      "state": {
+        "revision": "c2e1210df04b4fff47e53f2f9dad9cc45ae15d63",
+        "version": "0.2.0"
       }
     },
     {
-      "identity" : "indexstore-db",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/swiftlang/indexstore-db.git",
-      "state" : {
-        "revision" : "0390867818c28241af4650eb4ef29af5669335a3"
+      "identity": "indexstore-db",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/swiftlang/indexstore-db.git",
+      "state": {
+        "revision": "0390867818c28241af4650eb4ef29af5669335a3"
       }
     },
     {
-      "identity" : "malloc-interposer",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ordo-one/malloc-interposer.git",
-      "state" : {
-        "revision" : "977dc0639b742ecd05ac03fecc53664095821a5d",
-        "version" : "1.6.1"
+      "identity": "malloc-interposer",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/ordo-one/malloc-interposer.git",
+      "state": {
+        "revision": "977dc0639b742ecd05ac03fecc53664095821a5d",
+        "version": "1.6.1"
       }
     },
     {
-      "identity" : "package-benchmark",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ordo-one/package-benchmark",
-      "state" : {
-        "revision" : "ca4a9d300fc15d38132853c2e30462337b33c43f",
-        "version" : "1.38.1"
+      "identity": "package-benchmark",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/ordo-one/package-benchmark",
+      "state": {
+        "revision": "ca4a9d300fc15d38132853c2e30462337b33c43f",
+        "version": "1.38.1"
       }
     },
     {
-      "identity" : "swift-argument-parser",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-argument-parser.git",
-      "state" : {
-        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
-        "version" : "1.8.2"
+      "identity": "swift-argument-parser",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-argument-parser.git",
+      "state": {
+        "revision": "6a52f3251125d74daf04fcbd5e6f08a75d074382",
+        "version": "1.8.2"
       }
     },
     {
-      "identity" : "swift-asn1",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-asn1.git",
-      "state" : {
-        "revision" : "917b472dbe53ba699cbb0495f9a95a084bc6364d",
-        "version" : "1.7.4"
+      "identity": "swift-asn1",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-asn1.git",
+      "state": {
+        "revision": "917b472dbe53ba699cbb0495f9a95a084bc6364d",
+        "version": "1.7.4"
       }
     },
     {
-      "identity" : "swift-atomics",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-atomics.git",
-      "state" : {
-        "revision" : "0442cb5a3f98ab802acb777929fdb446bda11a34",
-        "version" : "1.3.1"
+      "identity": "swift-atomics",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-atomics.git",
+      "state": {
+        "revision": "0442cb5a3f98ab802acb777929fdb446bda11a34",
+        "version": "1.3.1"
       }
     },
     {
-      "identity" : "swift-collections",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-collections.git",
-      "state" : {
-        "revision" : "88754449ab766a739610b660e117762115fabc9c",
-        "version" : "1.7.6"
+      "identity": "swift-collections",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-collections.git",
+      "state": {
+        "revision": "88754449ab766a739610b660e117762115fabc9c",
+        "version": "1.7.6"
       }
     },
     {
-      "identity" : "swift-crypto",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-crypto.git",
-      "state" : {
-        "revision" : "b0b1963823fe828065ef49c09c8c9489f43cf7be",
-        "version" : "5.2.0"
+      "identity": "swift-crypto",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-crypto.git",
+      "state": {
+        "revision": "b0b1963823fe828065ef49c09c8c9489f43cf7be",
+        "version": "5.2.0"
       }
     },
     {
-      "identity" : "swift-lmdb",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/swiftlang/swift-lmdb.git",
-      "state" : {
-        "branch" : "main",
-        "revision" : "7f4ee94510991a1dd30afe62a632bdd169e1ea70"
+      "identity": "swift-lmdb",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/swiftlang/swift-lmdb.git",
+      "state": {
+        "branch": "main",
+        "revision": "7f4ee94510991a1dd30afe62a632bdd169e1ea70"
       }
     },
     {
-      "identity" : "swift-numerics",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-numerics",
-      "state" : {
-        "revision" : "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
-        "version" : "1.1.1"
+      "identity": "swift-numerics",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-numerics",
+      "state": {
+        "revision": "0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+        "version": "1.1.1"
       }
     },
     {
-      "identity" : "swift-subprocess",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/swiftlang/swift-subprocess.git",
-      "state" : {
-        "revision" : "dbe21bd7dfd4ffef8c32588918542a8abfa1b54c",
-        "version" : "1.0.2"
+      "identity": "swift-subprocess",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/swiftlang/swift-subprocess.git",
+      "state": {
+        "revision": "dbe21bd7dfd4ffef8c32588918542a8abfa1b54c",
+        "version": "1.0.2"
       }
     },
     {
-      "identity" : "swift-syntax",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/swiftlang/swift-syntax.git",
-      "state" : {
-        "revision" : "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
-        "version" : "604.0.0"
+      "identity": "swift-syntax",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/swiftlang/swift-syntax.git",
+      "state": {
+        "revision": "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
+        "version": "604.0.0"
       }
     },
     {
-      "identity" : "swift-system",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apple/swift-system.git",
-      "state" : {
-        "revision" : "640e5755b5826f4437eaeedd366fd776737db62c",
-        "version" : "1.9.0"
+      "identity": "swift-system",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/apple/swift-system.git",
+      "state": {
+        "revision": "640e5755b5826f4437eaeedd366fd776737db62c",
+        "version": "1.9.0"
       }
     },
     {
-      "identity" : "texttable",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/ordo-one/TextTable.git",
-      "state" : {
-        "revision" : "a27a07300cf4ae322e0079ca0a475c5583dd575f",
-        "version" : "0.0.2"
+      "identity": "texttable",
+      "kind": "remoteSourceControl",
+      "location": "https://github.com/ordo-one/TextTable.git",
+      "state": {
+        "revision": "a27a07300cf4ae322e0079ca0a475c5583dd575f",
+        "version": "0.0.2"
       }
     }
   ],
-  "version" : 3
+  "version": 3
 }
