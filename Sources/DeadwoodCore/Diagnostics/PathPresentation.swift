@@ -35,7 +35,7 @@ extension AnalysisReport.SuppressedFinding: SuppressedFindingContainer {}
 
 extension AnalysisReport.DegradedFile: PathPresentableDegradedFile {
     public func relativized(using presenter: PathPresenter) -> AnalysisReport.DegradedFile {
-        AnalysisReport.DegradedFile(path: presenter.path(path), detail: detail, skipped: skipped)
+        AnalysisReport.DegradedFile(path: presenter.path(path), detail: presenter.text(detail), skipped: skipped)
     }
 }
 

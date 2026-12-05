@@ -1,5 +1,5 @@
-internal import SourceCorpus
 internal import ControlFlow
+internal import SourceCorpus
 
 //  CSR (Compressed Sparse Row) dense graph representation for parallel and sequential BFS:
 //  4 flat Int32 arrays total (`forwardOffsets`, `forwardEdges`, `reverseOffsets`, `reverseEdges`)

@@ -1,7 +1,7 @@
-internal import ReportSupport
 internal import AemiText
 internal import ControlFlow
 import ProjectModel
+internal import ReportSupport
 import SymbolFacts
 
 //  Lifted from SwiftStaticAnalysis (MIT) — UnusedCodeDetector/Reachability/DependencyExtractor.swift.
