@@ -40,7 +40,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/g-cqd/AnalyzerKit.git",
-            revision: "14ff3a75570f8ad35e3182e719d62412b5a20a6f"
+            revision: "6fd951592fc43f5b5400d386f0926d9aae3cf1f6"
         ),
     ],
     targets: [
