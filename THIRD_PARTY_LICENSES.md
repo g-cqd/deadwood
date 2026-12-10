@@ -9,14 +9,14 @@ carry the same list as a CycloneDX SBOM (`*.sbom.cdx.json`).
 
 | Package | Version | Revision | Direct | License | Source |
 | --- | --- | --- | --- | --- | --- |
-| `aemi` | 0.1.0 | `716ab57e9e46` | yes | MIT | <https://github.com/g-cqd/Aemi.git> |
-| `aemijson` | 0.1.4 | `a42fa56f1029` | yes | MIT | <https://github.com/g-cqd/AemiJSON.git> |
-| `aemiprotobuf` | 0.1.0 | `d3c22c47e84c` | yes | MIT | <https://github.com/g-cqd/AemiProtobuf.git> |
-| `aemiregex` | 0.1.0 | `bbf13a5cfc84` | yes | MIT | <https://github.com/g-cqd/AemiRegex.git> |
-| `analyzerkit` | — | `6fd951592fc4` | yes | MIT | <https://github.com/g-cqd/AnalyzerKit.git> |
+| `aemi` | 0.1.5 | `426f69033f6c` | yes | MIT | <https://github.com/g-cqd/Aemi.git> |
+| `aemijson` | 0.2.5 | `00ee8a5cb333` | yes | MIT | <https://github.com/g-cqd/AemiJSON.git> |
+| `aemiprotobuf` | 0.1.2 | `0babea58d134` | yes | MIT | <https://github.com/g-cqd/AemiProtobuf.git> |
+| `aemiregex` | 0.1.1 | `37632748ffa8` | yes | MIT | <https://github.com/g-cqd/AemiRegex.git> |
+| `analyzerkit` | — | `bdcea02f1e33` | yes | MIT | <https://github.com/g-cqd/AnalyzerKit.git> |
 | `indexstore-db` | — | `0390867818c2` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/swiftlang/indexstore-db.git> |
 | `swift-argument-parser` | 1.8.2 | `6a52f3251125` | yes | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-argument-parser.git> |
-| `swift-asn1` | 1.7.4 | `917b472dbe53` | no | Apache-2.0 | <https://github.com/apple/swift-asn1.git> |
+| `swift-asn1` | 1.7.6 | `811e7af3a182` | no | Apache-2.0 | <https://github.com/apple/swift-asn1.git> |
 | `swift-collections` | 1.7.6 | `88754449ab76` | no | Apache-2.0 WITH Swift-exception | <https://github.com/apple/swift-collections.git> |
 | `swift-crypto` | 5.2.0 | `b0b1963823fe` | no | Apache-2.0 | <https://github.com/apple/swift-crypto.git> |
 | `swift-lmdb` | — | `7f4ee9451099` | no | OLDAP-2.8 | <https://github.com/swiftlang/swift-lmdb.git> |

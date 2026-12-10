@@ -1,13 +1,13 @@
 {
-  "originHash" : "dbfacda2bdb7df777885fe4f5506207e424206625e478fa1858361802bdcbc72",
+  "originHash" : "5bc74352125e1d3a38514d639a0aca50c68977a42c6fcc1fd0956ae2ff9dc7fe",
   "pins" : [
     {
       "identity" : "aemi",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Aemi.git",
       "state" : {
-        "revision" : "716ab57e9e4693ff009487351f737a7d422c6660",
-        "version" : "0.1.0"
+        "revision" : "426f69033f6ca582aa555546da8a8a4bc8d7a002",
+        "version" : "0.1.5"
       }
     },
     {
@@ -15,8 +15,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiJSON.git",
       "state" : {
-        "revision" : "a42fa56f10290019285c9417fc5522279292626e",
-        "version" : "0.1.4"
+        "revision" : "00ee8a5cb333b90980828c997c2ae979be833d25",
+        "version" : "0.2.5"
       }
     },
     {
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiProtobuf.git",
       "state" : {
-        "revision" : "d3c22c47e84c3dbfcbaccf42a74f4982f65bdbab",
-        "version" : "0.1.0"
+        "revision" : "0babea58d1346d6ca3aa6c7cd5ecd34e08f0b0d5",
+        "version" : "0.1.2"
       }
     },
     {
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiRegex.git",
       "state" : {
-        "revision" : "bbf13a5cfc84f5737e142071b6c9cd2b63c32279",
-        "version" : "0.1.0"
+        "revision" : "37632748ffa8e6d2fcd39e1d3aec3cb10b1d5f24",
+        "version" : "0.1.1"
       }
     },
     {
@@ -42,7 +42,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AnalyzerKit.git",
       "state" : {
-        "revision" : "6fd951592fc43f5b5400d386f0926d9aae3cf1f6"
+        "revision" : "bdcea02f1e3329f4048cd95b50f9195c62050440"
       }
     },
     {
@@ -67,8 +67,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-asn1.git",
       "state" : {
-        "revision" : "917b472dbe53ba699cbb0495f9a95a084bc6364d",
-        "version" : "1.7.4"
+        "revision" : "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+        "version" : "1.7.6"
       }
     },
     {
