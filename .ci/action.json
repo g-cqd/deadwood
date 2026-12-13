@@ -17,7 +17,12 @@
       "/Package.swift",
       "Sources/**",
       "Tests/DeadwoodCoreTests/*.swift"
-    ]
+    ],
+    "rules": {
+      "presets": [
+        "no-gcd"
+      ]
+    }
   },
   "release": {
     "executables": [
@@ -25,12 +30,6 @@
     ]
   },
   "commands": [
-    {
-      "id": "no-gcd",
-      "run": "Scripts/no-gcd.sh",
-      "after": "quality",
-      "title": "Quality · GCD Ban"
-    },
     {
       "id": "self-analysis",
       "run": "swift run deadwood analyze Sources --strict --no-cache",
@@ -59,9 +58,22 @@
     },
     {
       "id": "determinism",
-      "run": "swift build --product deadwood && Scripts/determinism.sh \"$(swift build --show-bin-path)/deadwood\" Sources",
+      "title": "Quality · Determinism",
       "after": "linux-debug",
-      "title": "Quality · Determinism"
+      "determinism": {
+        "executable": "deadwood",
+        "arguments": [
+          "analyze",
+          "--format",
+          "json",
+          "--no-cache",
+          "--relative-to",
+          "."
+        ],
+        "paths": [
+          "Sources"
+        ]
+      }
     }
   ],
   "localChecks": [
