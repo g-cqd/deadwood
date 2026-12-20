@@ -25,7 +25,7 @@ let package = Package(
             url: "https://github.com/swiftlang/indexstore-db.git",
             revision: "0390867818c28241af4650eb4ef29af5669335a3"
         ),
-        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.8"),
+        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.9"),
         .package(
             url: "https://github.com/g-cqd/AemiJSON.git",
             from: "0.2.9"
@@ -40,7 +40,7 @@ let package = Package(
         ),
         .package(
             url: "https://github.com/g-cqd/AnalyzerKit.git",
-            revision: "8e316a4e9bd233b5069131063a205a0c1d019df0"
+            revision: "7083bf400b625f02b004a0aa0354f9d2e6313a05"
         ),
     ],
     targets: [
