@@ -32,9 +32,17 @@
   "commands": [
     {
       "id": "self-analysis",
-      "run": "swift run deadwood analyze Sources --strict --no-cache",
       "after": "linux-debug",
-      "title": "Quality · Self Analysis"
+      "title": "Quality · Self Analysis",
+      "selfAnalysis": {
+        "product": "deadwood",
+        "arguments": [
+          "analyze",
+          "Sources",
+          "--strict",
+          "--no-cache"
+        ]
+      }
     },
     {
       "id": "removal-oracle",
@@ -44,7 +52,6 @@
     },
     {
       "id": "doc-options",
-      "run": "swift build --product deadwood && .ci/swift-ci options \"$(swift build --show-bin-path)/deadwood\" README.md docs",
       "title": "Documentation · Options",
       "paths": [
         "README.md",
@@ -54,7 +61,14 @@
         "Package.resolved",
         ".ci/action.json"
       ],
-      "os": "linux"
+      "os": "linux",
+      "docOptions": {
+        "product": "deadwood",
+        "paths": [
+          "README.md",
+          "docs"
+        ]
+      }
     },
     {
       "id": "determinism",
