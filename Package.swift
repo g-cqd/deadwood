@@ -25,10 +25,10 @@ let package = Package(
             url: "https://github.com/swiftlang/indexstore-db.git",
             revision: "0390867818c28241af4650eb4ef29af5669335a3"
         ),
-        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.13"),
+        .package(url: "https://github.com/g-cqd/Aemi.git", from: "0.1.14"),
         .package(
             url: "https://github.com/g-cqd/AemiJSON.git",
-            from: "0.2.9"
+            from: "0.2.12"
         ),
         .package(
             url: "https://github.com/g-cqd/AemiProtobuf.git",
@@ -108,3 +108,15 @@ let package = Package(
     ],
     swiftLanguageModes: [.v6]
 )
+
+let aemiLockTargets: Set<String> = ["DeadwoodCore"]
+for target in package.targets where aemiLockTargets.contains(target.name) {
+    let hasKernel = target.dependencies.contains {
+        if case .productItem(name: "AemiKernel", _, _, _) = $0 { return true }
+        if case .productItem(name: "Aemi", _, _, _) = $0 { return true }
+        return false
+    }
+    if !hasKernel {
+        target.dependencies.append(.product(name: "AemiKernel", package: "Aemi"))
+    }
+}

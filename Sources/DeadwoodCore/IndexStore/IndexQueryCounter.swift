@@ -1,4 +1,4 @@
-import Synchronization
+import AemiKernel
 
 /// The counting seam of the index path (analyzerkit roadmap 0024): a test binds one with `$current.withValue` around a
 /// run, and the run reports each store it opens and each per-file occurrence query it makes. Bound to nothing, counting
@@ -6,7 +6,7 @@ import Synchronization
 final class IndexQueryCounter: Sendable {
     @TaskLocal static var current: IndexQueryCounter?
 
-    private let counts = Mutex((opens: 0, queries: 0))
+    private let counts = Lock((opens: 0, queries: 0))
 
     // @dw:accept unused-property -- the tests read them; the seam exists for them
     var storeOpens: Int { counts.withLock { $0.opens } }
